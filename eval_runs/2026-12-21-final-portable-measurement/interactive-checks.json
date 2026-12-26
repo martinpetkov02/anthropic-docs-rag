@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "stop_detail": null,
+  "results": {
+    "rag02-punctuation": {
+      "question": "??? !!! ...",
+      "passed": true,
+      "answer_outcome": "abstained",
+      "coverage_complete": false,
+      "elapsed_s": 0.0,
+      "neurons": 0.0,
+      "answer_preview": "Not verified from the retrieved evidence: ??? !!! ..."
+    },
+    "rag03-pricing-overview": {
+      "question": "pricing",
+      "passed": true,
+      "answer_outcome": "answered",
+      "coverage_complete": true,
+      "elapsed_s": 16.66,
+      "neurons": 185.25,
+      "answer_preview": "Pricing varies depending on the platform and model usage. For example, 'Thinking' incurs charges for tokens used during reasoning, prior thinking blocks in context, and standard text output tokens. Additionally, US-only inference for Claude 4.6 and later models is priced at 1.1x the standard rate. [Steering thinking — Pricing](https://platform.clau"
+    },
+    "rag01-haiku-followup": {
+      "question": "What about Claude Haiku?",
+      "passed": true,
+      "answer_outcome": "answered",
+      "coverage_complete": true,
+      "elapsed_s": 23.8,
+      "neurons": 195.2,
+      "answer_preview": "Claude Haiku 5.5 has a 1M-token context window, while Claude Haiku 4.5 has a 200k-token context window. [Context windows — Context window sizes by model](https://platform.claude.com/docs/en/build-with-claude/context-windows) [Claude on Amazon Bedrock (bedrock-runtime) — Feature support > Context window](https://platform.claude.com/docs/en/build-wit"
+    },
+    "q4-messages-procedure": {
+      "question": "How do I send a message with the Messages API?",
+      "passed": false,
+      "answer_outcome": "abstained",
+      "coverage_complete": false,
+      "elapsed_s": 89.8,
+      "neurons": 394.38,
+      "answer_preview": "Not verified from the retrieved evidence: send (Subject: message)"
+    }
+  }
+}

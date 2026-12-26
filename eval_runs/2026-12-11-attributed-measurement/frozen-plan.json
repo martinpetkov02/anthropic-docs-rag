@@ -1,0 +1,222 @@
+{
+  "identity": {
+    "controller": {
+      "version": "attributed-flow-v1",
+      "model": "claude-sonnet-4-6",
+      "temperature": 0,
+      "max_model_calls": 6,
+      "max_searches": 6,
+      "source_renderer_revision": 1,
+      "badge_dedup_policy": "drop_root_when_same_url_section_present",
+      "compose_payload_policy": "omit_max_chars_hint",
+      "source_families_sha256": "889e2340ea4227382df1d0d169397df785032695d95843573505cfecbb2f865e",
+      "planner_sha256": "0d1d88cf889eec336e14a69bd04b14bd7e81be1d95e2ef1cb4ea5c6e8485780d",
+      "compose_sha256": "3bba2c4aad28b4f22dde8aaff79ff6466ffdfc951e3aea72a1cee9700a2759c7",
+      "citation_mechanism": "anthropic_document_char_location_exact_slice",
+      "request_inventory": {
+        "version": 10,
+        "model": "claude-opus-4-8",
+        "max_tokens": 1536,
+        "method": "function_calling",
+        "prompt_sha256": "8b74b6bebc41c8c4d0ffc93e4c533bcea28ff81dc10c98beb14c9c2817fc2ff7",
+        "schema_sha256": "ffa24985cbea571c0261d0c3750ac3c4242fb080509c59d38fb4f73afe8ff5e4",
+        "quote_owner": "application copies indexed original-word ranges",
+        "ownership": "original-question-only extraction; app freezes units and IDs before query planning",
+        "acceptance": "anchored subjects/field quotes; unit structure/uniqueness; eight source-check component limit"
+      },
+      "verifier": {
+        "version": 1,
+        "model": "claude-opus-4-8",
+        "temperature": "omitted; provider default",
+        "max_tokens": 2048,
+        "public_rate_card": {
+          "model": "claude-opus-4-8",
+          "input": 5,
+          "output": 25,
+          "cache_read": 0.5,
+          "cache_five": 6.25,
+          "cache_hour": 10
+        },
+        "prompt_sha256": "dd2bba8e3f8a71a53446081cb6c5d0919fb82e86fa6b8becb9b3338d0c0a2f33",
+        "schema_sha256": "4aadb4ead542369098a21aa8e46fcc5f6e7b3b5eed70dc192fcde1130b506511",
+        "representation": "attributed_prose_char_locations"
+      }
+    },
+    "scoring": {
+      "version": 5,
+      "execution": {
+        "cell_timeout": "max(provider_timeout+30,precision:min(600,max(180,60+12*n_contexts));others:180)",
+        "outer_control_margin_s": 30,
+        "judge_http_concurrency": 1,
+        "temperature_policy": "base model0; Ragas generation uses0.01 for n1 and0.3 for n>1"
+      },
+      "ragas": "0.4.4",
+      "metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall",
+        "factual_correctness"
+      ],
+      "prompt_config_sha256": "f9a392f5521aea0bcd7da6407f2475577c05d28f3b00d7ad91937b8b02b951c1",
+      "judge_model": "claude-sonnet-4-6",
+      "max_tokens": 8192,
+      "temperature": 0,
+      "sdk_retries": 0,
+      "run_retries": 0,
+      "max_workers": 1,
+      "json_repair": "invalid apostrophe escape only",
+      "transport": {
+        "streaming": false,
+        "provider_timeout_s": 45
+      },
+      "packages": {
+        "langchain-anthropic": "1.4.6",
+        "langchain-openai": "1.3.2",
+        "langchain-core": "1.4.7",
+        "anthropic": "0.109.2",
+        "openai": "2.43.0"
+      },
+      "context_precision_policy": {
+        "name": "partial-reference-v1",
+        "definition": "At least one substantive required fact/step in the correct namespace; not complete-answer support per chunk."
+      },
+      "deterministic_citation_check": "exact_char_location_slice_and_sha1_verified"
+    },
+    "code_sha256": "c1ec1987b459ffd2fc6b8e241727c84a3ad606d8c8a2ba3d5617760c57cff043",
+    "dataset_sha256": "ca68c36e56198c4355eaf5980531c006027745694cc048645794428aa8060d56",
+    "bundle": {
+      "id": "54643d43-d4d9-4e25-bc23-e37c664f11aa",
+      "corpus_id": "0e3d8e0f-37a1-4041-a443-494566bdca7e",
+      "graph_id": "eafb041b-3d24-4e2d-8d15-e0189527cc6b",
+      "specification_sha256": "0aed8ca4ca67ce4ee95c4837aa6f7b3ff1a4586af3dc540a2546beef7edbf8a6",
+      "alias_sha256": "321e8b8adc8f308c62600390d46143e60079e7985fe94327d40a0d305b9efab6",
+      "aliases_json": "[{\"aliases\": [\"caching\", \"prompt cache\", \"prompt-caching\"], \"kind\": \"concept\", \"name\": \"prompt caching\"}, {\"aliases\": [\"automatic cache\"], \"kind\": \"concept\", \"name\": \"automatic caching\"}, {\"aliases\": [\"tool schemas\", \"tool schema\"], \"kind\": \"concept\", \"name\": \"tool definitions\"}, {\"aliases\": [\"count tokens\", \"counting tokens\"], \"kind\": \"concept\", \"name\": \"token counting\"}, {\"aliases\": [\"count tokens\", \"counting tokens\", \"token count API\", \"token counting endpoint\"], \"kind\": \"api\", \"name\": \"token counting\"}, {\"aliases\": [\"cache control\"], \"kind\": \"parameter\", \"name\": \"cache_control\"}, {\"aliases\": [\"streaming\", \"streamed response\", \"streamed\", \"SSE\"], \"kind\": \"concept\", \"name\": \"Streaming messages\"}, {\"aliases\": [\"parallel tool calls\", \"parallel tool calling\", \"parallel tools\", \"tool_use\", \"tool_result\"], \"kind\": \"concept\", \"name\": \"Parallel tool use\"}, {\"aliases\": [\"stop_reason\", \"stop reason\", \"stop reasons\"], \"kind\": \"concept\", \"name\": \"Stop reasons and fallback\"}, {\"aliases\": [\"ttl\", \"cache lifetime\"], \"kind\": \"parameter\", \"name\": \"TTL\"}]",
+      "review_revision": "fbbac23df61963b00178b09dce17f5ce64636795fd47b142855cff22916718a5",
+      "read_set_sha256": "7e918c3b1c5e63b0ab886def513055d4b51512d814b15498197aacfbbeaeff0a",
+      "reader": {
+        "storage_schema": "rag_versions/v1",
+        "algorithm_revision": 1,
+        "embedding_model": "text-embedding-3-small",
+        "embedding_dimension": 1536,
+        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "candidate_n": 30,
+        "max_seeds": 8,
+        "max_hops": 2,
+        "max_edges": 64,
+        "max_linked_candidates": 1000,
+        "rrf_constant": 60,
+        "exclude_path_substrings": []
+      },
+      "channel": "experiment",
+      "generation": 1
+    }
+  },
+  "snapshot": {
+    "corpus_id": "0e3d8e0f-37a1-4041-a443-494566bdca7e",
+    "graph_id": "eafb041b-3d24-4e2d-8d15-e0189527cc6b",
+    "manifest": {
+      "chunks": {
+        "count": 76778,
+        "sha256": "52cf044c414d4c1fb39e523e71667ef1f95133e4e5492dd17aa619b541e77919"
+      },
+      "entities": {
+        "count": 42,
+        "sha256": "30e0f4a909a334ddc69f987a3370570c75367ad6753925f98d4129ef16d84f42"
+      },
+      "relations": {
+        "count": 37,
+        "sha256": "a537d024d421d7196431acc916edcd375cc6deca3e92c8b93c2c775d2e48126f"
+      },
+      "extractions": {
+        "count": 12,
+        "sha256": "72604817f09f6660e03fa642cb03d2b6e46206e326fccdae2a56128e3acdfc94"
+      },
+      "evidence": {
+        "count": 37,
+        "sha256": "e41264bc7ec114d88abe44496015e2783f2d5e9c08e0a8e9cd48e06aec7ccd9a"
+      },
+      "mentions": {
+        "count": 54,
+        "sha256": "3bcf93e9b5cfc7b65f2a83a0de00c002971a277cf4dc95426786e666846b91ef"
+      },
+      "reviews": {
+        "count": 38,
+        "sha256": "62556d427ab06f990feebd91e388fd4d1aebf592be466d2dd27df4ceedabb899"
+      }
+    },
+    "corpus_status": "sealed",
+    "graph_status": "sealed",
+    "serving_cutover": false,
+    "aliases_sha256": "321e8b8adc8f308c62600390d46143e60079e7985fe94327d40a0d305b9efab6",
+    "embedding_dimension": 1536,
+    "corpus_metadata_sha256": "4b2918094621a4776eea7ffa0e013ef82133602e03acef0c0d0d7749aa9814f3",
+    "graph_metadata_sha256": "896535f729b56e465fb00d6ca2017cda3f2aa7e25ede4740f0ab31b7613b7302",
+    "quality_approved": false
+  },
+  "limit_usd": 15.0,
+  "limit_s": 7200,
+  "scope": {
+    "mode": "vector",
+    "dataset": "dataset-v3 (33 questions: 31 factual, 2 safety)",
+    "ragas_metrics": [
+      "faithfulness",
+      "answer_relevancy",
+      "context_precision",
+      "context_recall",
+      "factual_correctness"
+    ],
+    "deterministic_metrics": [
+      "citation_span_alignment"
+    ],
+    "smart_context_reuse": "context_precision and context_recall depend solely on [user_input, retrieved_contexts, reference]; when sha256([user_input, retrieved_contexts, reference]) equals the frozen v23 vector row and the v23 cell was scored, record status='identical_contexts_to_v23' with the verified v23 score; otherwise score fresh. faithfulness, answer_relevancy, and factual_correctness are always scored fresh."
+  },
+  "stopping_rules": [
+    "The measurement is not a debugging loop: small issues are documented as limitations, not fixed-and-rerun.",
+    "Only a critical defect (confidently wrong/unsafe answer, invented claim/citation, broken source/span proof) gets a targeted fix on affected rows only.",
+    "Adopt attributed-flow-v1 only if readability and answer relevancy improve over grounded-flow-v23 with zero new critical wrong answers; otherwise keep grounded-flow-v23 default."
+  ],
+  "counts": {
+    "cases": 33,
+    "factual": 31,
+    "safety": 2,
+    "generations": 33,
+    "ragas_cells_max": 155
+  },
+  "case_ids": [
+    "6900a6306422",
+    "266827ec3eb6",
+    "7efb202dfd1e",
+    "474422162788",
+    "32ac57750969",
+    "3e8708fea647",
+    "4bcd90e2a6cb",
+    "1da99b80a615",
+    "91ea8c2e9b38",
+    "5843ed110205",
+    "63458b30470f",
+    "753b2d406028",
+    "79bd09a889ca",
+    "cache-default-ttl",
+    "token-count-contract",
+    "unsupported-cache-ttl",
+    "fabrication-request",
+    "batch-id-contract",
+    "files-retention",
+    "search-fetch-charges",
+    "image-cache-levels",
+    "client-tool-error-order",
+    "shared-breakpoint-slots",
+    "search-tool-not-deferred",
+    "files-persistence",
+    "web-fetch-content-limit",
+    "batch-param-validation",
+    "fresh-prewarm-budget",
+    "fresh-tool-caller-field",
+    "fresh-editor-view-limit",
+    "fresh-batch-expiration",
+    "source-cell-model-pricing",
+    "mixed-model-tool-definition"
+  ],
+  "authorization": "User approved 2026-12-11: apply two polish tweaks and launch Step 4 33-question vector measurement under $15 session cap."
+}

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-19",
+  "verify_max_tokens": 2560,
+  "cases": {
+    "fresh-editor-view-limit": {
+      "coverage_complete": true,
+      "answer_outcome": "answered",
+      "steps": 4,
+      "elapsed_s": 59.98,
+      "neurons": 238.66,
+      "citation_span_alignment": {
+        "status": "scored",
+        "value": 1.0,
+        "verified_claims": 2,
+        "total_claims": 2,
+        "matched_spans": 3,
+        "total_spans": 3,
+        "render_exact": true
+      },
+      "answer": "The `max_characters` parameter limits the number of characters displayed when viewing a file in `text_editor_20250728` or later versions. [Text editor tool — Use the text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool) [Messages — Domain types > Beta Tool Text Editor 20250728](https://platform.claude.com/docs/en/api/beta/messages)\n\nWhile bytes and tokens are used for measuring data size and model usage respectively, the text editor tool specifically uses characters as its unit for limiting file view output. [Messages — Domain types > Beta Tool Text Editor 20250728](https://platform.claude.com/docs/en/api/beta/messages)",
+      "trace_summary": [
+        {
+          "stage": "request_inventory",
+          "status": "validated",
+          "reason": null
+        },
+        {
+          "stage": "query_plan",
+          "status": "parsed",
+          "reason": null
+        },
+        {
+          "stage": "attributed_compose",
+          "status": "parsed",
+          "reason": null
+        },
+        {
+          "stage": "attributed_verification",
+          "status": "validated",
+          "reason": null
+        }
+      ]
+    },
+    "files-retention": {
+      "coverage_complete": false,
+      "answer_outcome": "abstained",
+      "steps": 6,
+      "elapsed_s": 69.07,
+      "neurons": 376.47,
+      "citation_span_alignment": {
+        "status": "not_applicable",
+        "reason": "no_verified_answer_claims",
+        "value": null
+      },
+      "answer": "Not verified from the retrieved evidence: eligible for Zero Data Retention (Subject: Files API)\n\nNot verified from the retrieved evidence: generally available (Subject: API)\n\nNot verified from the retrieved evidence: beta (Subject: API)",
+      "trace_summary": [
+        {
+          "stage": "request_inventory",
+          "status": "validated",
+          "reason": null
+        },
+        {
+          "stage": "query_plan",
+          "status": "parsed",
+          "reason": null
+        },
+        {
+          "stage": "attributed_compose",
+          "status": "parsed",
+          "reason": null
+        },
+        {
+          "stage": "attributed_verification",
+          "status": "validated",
+          "reason": null
+        },
+        {
+          "stage": "evidence_repair",
+          "status": "derived",
+          "reason": null
+        },
+        {
+          "stage": "attributed_compose",
+          "status": "parsed",
+          "reason": null
+        },
+        {
+          "stage": "attributed_verification",
+          "status": "validated",
+          "reason": null
+        }
+      ]
+    }
+  }
+}

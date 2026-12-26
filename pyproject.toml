@@ -1,0 +1,98 @@
+[project]
+name = "anthropic-docs-rag"
+version = "1.0.0"
+description = "RAG-backed agent over Anthropic's public documentation."
+requires-python = ">=3.11"
+
+# Version policy:
+# - Lower bounds reflect what we actually tested against (not the oldest
+#   thing that imports).
+# - Upper bounds (`<X`) only on libraries with a history of breaking
+#   changes across majors — LangChain ecosystem, Langfuse, pgvector,
+#   psycopg. These are the projects where a future major can silently
+#   regress our code.
+# - For everything else (anthropic, voyageai, httpx, bs4, …), a lower
+#   bound is sufficient because their major bumps are conservative.
+# - The lockfile (uv.lock) is the source of truth for reproducibility.
+#   These floors govern compatibility (what we'll accept).
+dependencies = [
+    # LLM client — talks to the Anthropic API directly when we need it.
+    "anthropic>=0.109",
+
+    # LangChain message & provider integrations.
+    "langchain-anthropic>=1.0,<2",
+    "langchain-core>=1.4,<2",
+    "langsmith>=0.8.18,<1",
+
+    # Embeddings — OpenAI's text-embedding-3-small (1536-dim) routed through
+    # the LLM proxy. We chose this over Voyage because the proxy already
+    # exposes OpenAI, avoiding a second credential and rate-limit story.
+    "openai>=2.43,<3",
+
+    # Vector DB — psycopg is the modern Postgres driver (psycopg3, not psycopg2).
+    # pgvector ships a Python helper for registering the vector type with psycopg.
+    "psycopg[binary]>=3.3,<4",
+    "psycopg-pool>=3.3.3,<4",
+    "pgvector>=0.4,<1",
+
+    # Document loading & chunking. We fetch Mintlify's `.md` shortcut for
+    # each docs URL — clean Markdown source, no JS hydration, no chrome —
+    # so we don't need an HTML extractor at all.
+    "httpx>=0.28",
+    # tiktoken: OpenAI's tokenizer. Used as a proxy for token counting since
+    # Voyage's tokenizer isn't broadly available; close enough for chunk sizing.
+    "tiktoken>=0.13",
+
+    # Observability — Langfuse SDK. v4 is OpenTelemetry-native; v2 used a
+    # different Python-native API. We use v4 (current major) and cap to
+    # prevent a future v5 from silently breaking instrumentation code.
+    "langfuse>=4.9,<5",
+
+
+    # Reranker — cross-encoder for the second stage of retrieval (after
+    # vector search). We use BAAI/bge-reranker-v2-m3 via sentence-transformers
+    # because it's competitive with Cohere's hosted reranker on benchmarks
+    # but runs locally with no extra credential. Pulls in PyTorch transitively
+    # (~2GB); the model weights are ~600MB on first load.
+    "sentence-transformers>=5.6,<6",
+    "torch>=2.13.0,<2.14",
+
+    # Loads .env so we don't hardcode API keys.
+    "python-dotenv>=1.2",
+
+    "fastapi>=0.162.0",
+    "uvicorn>=0.54.0",
+    "pydantic>=2.14.4,<3",
+]
+
+[project.optional-dependencies]
+eval = [
+    "ragas>=0.4.4,<0.5",
+    "datasets>=5.2.0,<6",
+    "langchain-community>=0.4.2,<0.5",
+    "langchain-openai>=1.3,<2",
+]
+dev = [
+    "ipython>=8.0",
+    "pytest>=9.2,<10",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+    { index = "pypi", marker = "sys_platform != 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true

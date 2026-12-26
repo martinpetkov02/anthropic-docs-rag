@@ -1,0 +1,17 @@
+# Build context = code + lockfile only; secrets, data and experiment artifacts never enter the image.
+.env
+.env.*
+.venv/
+**/__pycache__/
+*.pyc
+.git/
+.github/
+build/
+data/
+graph_runs/
+eval_runs/
+docs/
+*.egg-info/
+.DS_Store
+frontend/node_modules/
+frontend/dist/

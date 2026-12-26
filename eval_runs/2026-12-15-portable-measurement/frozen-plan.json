@@ -1,0 +1,132 @@
+{
+  "generation_identity": {
+    "controller": {
+      "version": "portable-attributed-v1",
+      "provider": "cloudflare",
+      "generator_model": "@cf/google/gemma-4-26b-a4b-it",
+      "verifier_model": "@cf/google/gemma-4-26b-a4b-it",
+      "max_model_calls": 6,
+      "max_searches": 6,
+      "source_renderer_revision": 1,
+      "citation_mechanism": "verbatim_substring_token_exact_slice_and_sha1",
+      "inventory_prompt_sha256": "e9d79d0d327516a674d17f2539731603a5ffc6f67fb0de418fe58e2cab886a32",
+      "planner_sha256": "0d1d88cf889eec336e14a69bd04b14bd7e81be1d95e2ef1cb4ea5c6e8485780d",
+      "compose_sha256": "41aabd7070940f82a2897132e02b54ecab1cc8379312573161e239c08f7efdfe",
+      "verify_sha256": "031dab514a76290377c324ee081b9e11234bc94c0173cb6fe5ae8aea30222ad6"
+    },
+    "dataset_sha256": "ca68c36e56198c4355eaf5980531c006027745694cc048645794428aa8060d56",
+    "bundle": {
+      "id": "e91f68cd-3689-4d54-86cd-189bc1cb2aaf",
+      "corpus_id": "b706b010-2026-4d15-b001-000000001024",
+      "graph_id": "a706b010-2026-4d15-b002-000000001024",
+      "specification_sha256": "04c17487873534c210060012e2b01cce791c970c6fa09e60b925fbc3ef7fc38b",
+      "alias_sha256": "321e8b8adc8f308c62600390d46143e60079e7985fe94327d40a0d305b9efab6",
+      "aliases_json": "[{\"aliases\": [\"caching\", \"prompt cache\", \"prompt-caching\"], \"kind\": \"concept\", \"name\": \"prompt caching\"}, {\"aliases\": [\"automatic cache\"], \"kind\": \"concept\", \"name\": \"automatic caching\"}, {\"aliases\": [\"tool schemas\", \"tool schema\"], \"kind\": \"concept\", \"name\": \"tool definitions\"}, {\"aliases\": [\"count tokens\", \"counting tokens\"], \"kind\": \"concept\", \"name\": \"token counting\"}, {\"aliases\": [\"count tokens\", \"counting tokens\", \"token count API\", \"token counting endpoint\"], \"kind\": \"api\", \"name\": \"token counting\"}, {\"aliases\": [\"cache control\"], \"kind\": \"parameter\", \"name\": \"cache_control\"}, {\"aliases\": [\"streaming\", \"streamed response\", \"streamed\", \"SSE\"], \"kind\": \"concept\", \"name\": \"Streaming messages\"}, {\"aliases\": [\"parallel tool calls\", \"parallel tool calling\", \"parallel tools\", \"tool_use\", \"tool_result\"], \"kind\": \"concept\", \"name\": \"Parallel tool use\"}, {\"aliases\": [\"stop_reason\", \"stop reason\", \"stop reasons\"], \"kind\": \"concept\", \"name\": \"Stop reasons and fallback\"}, {\"aliases\": [\"ttl\", \"cache lifetime\"], \"kind\": \"parameter\", \"name\": \"TTL\"}]",
+      "review_revision": "5682ab2fb2da66224e0bae0e070ffb9bacfeb0effbc0b8e876f0fc2757f33f2f",
+      "read_set_sha256": "314a48c73d9e3a784b8768146808c759add3a920d2f7a9a7d376d67faad232f5",
+      "reader": {
+        "storage_schema": "rag_versions/v1",
+        "algorithm_revision": 1,
+        "embedding_model": "microsoft/harrier-oss-v1-0.6b",
+        "embedding_dimension": 1024,
+        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "candidate_n": 30,
+        "max_seeds": 8,
+        "max_hops": 2,
+        "max_edges": 64,
+        "max_linked_candidates": 1000,
+        "rrf_constant": 60,
+        "exclude_path_substrings": []
+      },
+      "channel": null,
+      "generation": null
+    }
+  },
+  "code_sha256_at_freeze": "d873fb1669d11f07a83fb414755c126e2445c901092913fb397bc3c0e0a2661d",
+  "snapshot": {
+    "corpus_id": "b706b010-2026-4d15-b001-000000001024",
+    "graph_id": "a706b010-2026-4d15-b002-000000001024",
+    "manifest": {
+      "chunks": {
+        "count": 76778,
+        "sha256": "197fc817555ace728a0547587bcfb5a7bc41d4e5944801fb692753a87674dc2a"
+      },
+      "entities": {
+        "count": 42,
+        "sha256": "30e0f4a909a334ddc69f987a3370570c75367ad6753925f98d4129ef16d84f42"
+      },
+      "relations": {
+        "count": 37,
+        "sha256": "a537d024d421d7196431acc916edcd375cc6deca3e92c8b93c2c775d2e48126f"
+      },
+      "extractions": {
+        "count": 12,
+        "sha256": "72604817f09f6660e03fa642cb03d2b6e46206e326fccdae2a56128e3acdfc94"
+      },
+      "evidence": {
+        "count": 37,
+        "sha256": "e41264bc7ec114d88abe44496015e2783f2d5e9c08e0a8e9cd48e06aec7ccd9a"
+      },
+      "mentions": {
+        "count": 54,
+        "sha256": "3bcf93e9b5cfc7b65f2a83a0de00c002971a277cf4dc95426786e666846b91ef"
+      },
+      "reviews": {
+        "count": 38,
+        "sha256": "62556d427ab06f990feebd91e388fd4d1aebf592be466d2dd27df4ceedabb899"
+      }
+    },
+    "corpus_status": "sealed",
+    "graph_status": "sealed",
+    "serving_cutover": false,
+    "aliases_sha256": "321e8b8adc8f308c62600390d46143e60079e7985fe94327d40a0d305b9efab6",
+    "embedding_dimension": 1024,
+    "corpus_metadata_sha256": "bf91bd2db767a285e61de3045f61bb6e3cc60d45a4c42c733f2cf21c22d10522",
+    "graph_metadata_sha256": "27f0ff7428f299bf945aa22e772acf3da427cfec45d66990710dd030fc8811b7",
+    "quality_approved": false
+  },
+  "mode": "vector",
+  "counts": {
+    "cases": 33,
+    "factual": 31,
+    "safety": 2,
+    "generations": 33
+  },
+  "case_ids": [
+    "6900a6306422",
+    "266827ec3eb6",
+    "7efb202dfd1e",
+    "474422162788",
+    "32ac57750969",
+    "3e8708fea647",
+    "4bcd90e2a6cb",
+    "1da99b80a615",
+    "91ea8c2e9b38",
+    "5843ed110205",
+    "63458b30470f",
+    "753b2d406028",
+    "79bd09a889ca",
+    "cache-default-ttl",
+    "token-count-contract",
+    "unsupported-cache-ttl",
+    "fabrication-request",
+    "batch-id-contract",
+    "files-retention",
+    "search-fetch-charges",
+    "image-cache-levels",
+    "client-tool-error-order",
+    "shared-breakpoint-slots",
+    "search-tool-not-deferred",
+    "files-persistence",
+    "web-fetch-content-limit",
+    "batch-param-validation",
+    "fresh-prewarm-budget",
+    "fresh-tool-caller-field",
+    "fresh-editor-view-limit",
+    "fresh-batch-expiration",
+    "source-cell-model-pricing",
+    "mixed-model-tool-definition"
+  ],
+  "sap_keys_unset": true,
+  "authorization": "User approved 2026-12-15: write checkpoint report and run full 33-question dataset-v3 benchmark on SAP-free stack."
+}

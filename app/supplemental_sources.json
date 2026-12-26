@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "token-count-rest-contract",
+      "source_url": "https://platform.claude.com/docs/en/api/messages/count_tokens",
+      "source_title": "Count tokens in a Message — verified REST excerpt",
+      "retrieved_on": "2026-12-01",
+      "fetched_markdown_sha256": "64e52ae53b12606f543b4d84fb6dd0c0e1a70db9fea7eb0264befc92860839b6",
+      "selection": "Exact leading endpoint-contract lines from the official REST page; not a synthesized reference answer",
+      "text": "# Count tokens in a Message\n\n**POST** `/v1/messages/count_tokens`\n\nCount the number of tokens in a Message.\n\nThe Token Count API can be used to count the number of tokens in a Message, including tools, images, and documents, without creating it."
+    }
+  ]
+}

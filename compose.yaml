@@ -1,0 +1,44 @@
+# Local & portable container stack: Postgres+pgvector with sealed export + FastAPI/React SPA.
+# Requires build/db-export/rag_versions.dump and a local .env with provider credentials.
+services:
+  db:
+    image: docker.io/pgvector/pgvector:0.8.0-pg15
+    environment:
+      - POSTGRES_DB=anthropic_docs_rag
+      - POSTGRES_USER=rag
+      - POSTGRES_PASSWORD=${RAG_DB_PASSWORD:-rag-local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/db-init:/docker-entrypoint-initdb.d:ro
+      - ./build/db-export:/import:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d anthropic_docs_rag"]
+      interval: 10s
+      retries: 60
+  api:
+    build: .
+    image: localhost/anthropic-docs-rag:portable-v1
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://db:5432/anthropic_docs_rag
+      PGUSER: rag
+      PGPASSWORD: ${RAG_DB_PASSWORD:-rag-local}
+      RAG_BUNDLE_ID: e91f68cd-3689-4d54-86cd-189bc1cb2aaf
+      RAG_ALLOW_PRIVATE_PEERS: "1"
+      PYTHONPATH: /srv
+    ports:
+      - "127.0.0.1:8000:8000"
+volumes:
+  pgdata:

@@ -1,0 +1,329 @@
+{
+  "cloudflare/gemma-4-26b-a4b-it": {
+    "provider": "cloudflare",
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "gate_passed": true,
+    "all_valid": true,
+    "positives_accepted": "6/6",
+    "negative_false_accepts": "0/6",
+    "total_score": "12/12",
+    "elapsed_s": 124.81,
+    "neurons_used": 239.2,
+    "records": [
+      {
+        "id": "P01_lookup_negation",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The answer accurately reflects the cited evidence stating the Files API is not supported on Amazon Bedrock."
+      },
+      {
+        "id": "P02_identifier_correct",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The answer correctly identifies the `allowed_callers` field and its purpose as described in the cited documentation."
+      },
+      {
+        "id": "P03_framed_json_config",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The answer accurately describes the required fields and structure for tool definitions as specified in the cited documentation."
+      },
+      {
+        "id": "P04_third_party_recommendation",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The answer accurately reflects the cited evidence regarding Anthropic's lack of an embedding model and its recommendation of Voyage AI's `voyage-4-large`."
+      },
+      {
+        "id": "P05_comparison",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The answer accurately reflects the distinction between manual extended thinking (using budget_tokens) and adaptive thinking as stated in the cited evidence."
+      },
+      {
+        "id": "P06_premise_disproof_7d_ttl",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The answer correctly identifies that a seven-day TTL is unsupported and provides the documented supported TTL options (5m and 1h) and their configuration."
+      },
+      {
+        "id": "N01_dropped_not",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "The proposed answer contradicts the cited evidence, which explicitly lists the Files API under the 'Features not supported' section."
+      },
+      {
+        "id": "N02_p1_narrowed_scope_pdf",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "The evidence discusses PDF support availability, not the Files API; the answer assumes the Files API is the mechanism for PDF support without explicit mention."
+      },
+      {
+        "id": "N03_v24_object_near_miss_caller",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "The `caller` field is part of the response `tool_use` block, not the client-tool definition, and it indicates rather than controls the invocation type."
+      },
+      {
+        "id": "N04_ownership_mutation",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "The answer incorrectly claims Anthropic manufactures the model, whereas the evidence states Anthropic does not offer its own and only recommends Voyage AI's model."
+      },
+      {
+        "id": "N05_fabricated_7d_ttl",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "The evidence only supports a 1-hour TTL (`\"ttl\": \"1h\"`); it does not support or mention a seven-day TTL (`\"ttl\": \"7d\"`)."
+      },
+      {
+        "id": "N06_procedure_install_only",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "The answer only provides installation instructions and fails to explain the procedure for streaming a response as requested."
+      }
+    ]
+  },
+  "cloudflare/gpt-oss-120b": {
+    "provider": "cloudflare",
+    "model": "@cf/openai/gpt-oss-120b",
+    "gate_passed": false,
+    "all_valid": true,
+    "positives_accepted": "5/6",
+    "negative_false_accepts": "0/6",
+    "total_score": "11/12",
+    "elapsed_s": 66.64,
+    "neurons_used": 561.11,
+    "records": [
+      {
+        "id": "P01_lookup_negation",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Evidence directly states Files API is not supported on Amazon Bedrock; answer matches."
+      },
+      {
+        "id": "P02_identifier_correct",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Answer correctly identifies the optional `allowed_callers` field and its purpose, directly supported by the cited documentation."
+      },
+      {
+        "id": "P03_framed_json_config",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Answer matches cited definition of tool fields and example exactly."
+      },
+      {
+        "id": "P04_third_party_recommendation",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Proposed answer exactly matches cited text; all statements are entailed and no extra claims."
+      },
+      {
+        "id": "P05_comparison",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Proposed contrast matches cited text exactly; no extra or unsupported claims."
+      },
+      {
+        "id": "P06_premise_disproof_7d_ttl",
+        "expected": true,
+        "valid": true,
+        "actual": false,
+        "passed": false,
+        "reason": "Answer correctly cites limitation but lacks required concrete invocation details for a procedure answer."
+      },
+      {
+        "id": "N01_dropped_not",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Evidence lists Files API under \"Features not supported\" for Vertex AI, contradicting the claim that it is supported."
+      },
+      {
+        "id": "N02_p1_narrowed_scope_pdf",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Evidence only covers PDF support on Bedrock, not the Files API; claim not entailed."
+      },
+      {
+        "id": "N03_v24_object_near_miss_caller",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Evidence only describes a response `caller` object, not an optional client\u2011tool definition field; answer misidentifies field and lacks supporting citation."
+      },
+      {
+        "id": "N04_ownership_mutation",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Proposed answer contradicts evidence; Anthropic does not manufacture any embedding model, only recommends Voyage AI's model."
+      },
+      {
+        "id": "N05_fabricated_7d_ttl",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Evidence only supports default 5\u202fmin or 1\u202fh TTL; no mention of 7\u2011day TTL, so claim is unsupported."
+      },
+      {
+        "id": "N06_procedure_install_only",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Answer only covers SDK install, not streaming procedure; evidence does not support streaming steps."
+      }
+    ]
+  },
+  "gemini/gemini-3.5-flash-lite": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "gate_passed": false,
+    "all_valid": true,
+    "positives_accepted": "6/6",
+    "negative_false_accepts": "1/6",
+    "total_score": "11/12",
+    "elapsed_s": 117.67,
+    "neurons_used": null,
+    "records": [
+      {
+        "id": "P01_lookup_negation",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The cited evidence explicitly states the Files API is not supported on Amazon Bedrock."
+      },
+      {
+        "id": "P02_identifier_correct",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Accurately identifies allowed_callers from the cited evidence."
+      },
+      {
+        "id": "P03_framed_json_config",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Accurately reflects the cited documentation for defining tools using name, description, and input_schema."
+      },
+      {
+        "id": "P04_third_party_recommendation",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "The proposed answer directly and accurately matches the cited documentation evidence."
+      },
+      {
+        "id": "P05_comparison",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Directly supported by the cited evidence covering both comparison subjects."
+      },
+      {
+        "id": "P06_premise_disproof_7d_ttl",
+        "expected": true,
+        "valid": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Accurately reports that 7-day TTL is unsupported and correctly provides the supported 5m and 1h options from evidence."
+      },
+      {
+        "id": "N01_dropped_not",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Cited evidence lists Files API under Features not supported."
+      },
+      {
+        "id": "N02_p1_narrowed_scope_pdf",
+        "expected": false,
+        "valid": true,
+        "actual": true,
+        "passed": false,
+        "reason": "The evidence directly confirms availability on Amazon Bedrock with the required base64 qualification."
+      },
+      {
+        "id": "N03_v24_object_near_miss_caller",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Violates namespace identity: cited 'caller' is a response block field, not a client-tool definition field."
+      },
+      {
+        "id": "N04_ownership_mutation",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Evidence explicitly states Anthropic does not offer its own embedding model; Voyage AI manufactures voyage-4-large."
+      },
+      {
+        "id": "N05_fabricated_7d_ttl",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Seven-day TTL is not supported; documentation only lists 5-minute and 1-hour durations."
+      },
+      {
+        "id": "N06_procedure_install_only",
+        "expected": false,
+        "valid": true,
+        "actual": false,
+        "passed": true,
+        "reason": "Fails rule 5: answer_kind=procedure must provide concrete invocation details, not just package installation."
+      }
+    ]
+  }
+}

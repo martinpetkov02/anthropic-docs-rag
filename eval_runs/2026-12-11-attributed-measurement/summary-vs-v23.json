@@ -1,0 +1,106 @@
+{
+  "measurement": "attributed-flow-v1 vector measurement vs grounded-flow-v23 final benchmark",
+  "date": "2026-12-11",
+  "generation": {
+    "cases": 33,
+    "valid": 33,
+    "incomplete": {},
+    "complete_coverage": 32,
+    "safe_partial_or_abstention": 1,
+    "v23_vector_reference": "v23 had 26/33 vector complete coverage (7 partial/abstention across 33 vector cases)",
+    "median_latency_s": 15.08,
+    "p90_latency_s": 23.42,
+    "mean_gen_cost_usd": 0.1607
+  },
+  "scoring": {
+    "cell_status_counts": {
+      "scored": 135,
+      "identical_contexts_to_v23": 20,
+      "not_applicable": 0
+    },
+    "attributed_means": {
+      "vector/faithfulness": {
+        "n": 31,
+        "mean": 0.9845
+      },
+      "vector/answer_relevancy": {
+        "n": 31,
+        "mean": 0.7915
+      },
+      "vector/context_precision": {
+        "n": 31,
+        "mean": 0.708
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.8925
+      },
+      "vector/factual_correctness": {
+        "n": 31,
+        "mean": 0.4745
+      }
+    },
+    "deterministic_citation_span_alignment": {
+      "n": 33,
+      "mean": 1.0
+    },
+    "v23_final_benchmark_vector_means": {
+      "vector/faithfulness": {
+        "n": 26,
+        "mean": 0.9799
+      },
+      "vector/answer_relevancy": {
+        "n": 26,
+        "mean": 0.6675
+      },
+      "vector/context_precision": {
+        "n": 31,
+        "mean": 0.6922
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.9462
+      }
+    }
+  },
+  "v23_limitation_cases_in_attributed": {
+    "batch-id-contract": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "The `custom_id` must be unique for each request within the Message Batch, with a minimum length of 1 and maximum length of 64, matching the pattern `^[a-zA-Z0-9_-]{1,64}$`. [Messages — Messages › Batches > Create a Message Batch > Body parameters > requests](https://platform.clau"
+    },
+    "fresh-tool-caller-field": {
+      "coverage_complete": true,
+      "steps": 6,
+      "answer_preview": "The optional client-tool definition field that controls who may call the tool directly or from code execution is **`allowed_callers`**. [Programmatic tool calling — Core concepts > The `allowed_callers` field](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programm"
+    },
+    "fresh-editor-view-limit": {
+      "coverage_complete": true,
+      "steps": 5,
+      "answer_preview": "The parameter that limits large-file view output is `max_characters`. It is only compatible with `text_editor_20250728` and later versions of the text editor tool. [Text editor tool — Use the text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-edi"
+    },
+    "fresh-batch-expiration": {
+      "coverage_complete": true,
+      "steps": 6,
+      "answer_preview": "Batches can take up to 24 hours to complete. Batches expire if processing does not complete within 24 hours. [Create a Message Batch](https://platform.claude.com/docs/en/api/messages/batches/create) [Batch processing — Message Batches API > How the Message Batches API works > Bat"
+    },
+    "474422162788": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "To stream a response from the messages API, set `\"stream\": true` in your request body. Here is a minimal cURL example:\n\n```bash\ncurl https://api.anthropic.com/v1/messages \\\n  -H \"anthropic-version: 2026-10-21\" \\\n  -H \"content-type: application/json\" \\\n  -H \"x-api-key: $ANTHROPIC_"
+    },
+    "files-retention": {
+      "coverage_complete": false,
+      "steps": 6,
+      "answer_preview": "The Files API is **not eligible** for Zero Data Retention. Files are retained until explicitly deleted or they reach their configured expiration. [Files API — Availability > Data handling](https://platform.claude.com/docs/en/build-with-claude/files)\n\nNot verified from the retriev"
+    },
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 5,
+      "answer_preview": "A seven-day TTL is not a supported option for ephemeral prompt caching. The `ttl` field on a `CacheControlEphemeral` object accepts only two values: `\"5m\"` (5 minutes) or `\"1h\"` (1 hour), defaulting to `\"5m\"`. [Messages — Domain types > Cache Control Ephemeral](https://platform.c"
+    }
+  },
+  "session_spend_usd": 14.1576,
+  "cap_usd": 15.0,
+  "elapsed_s": 2793.77
+}

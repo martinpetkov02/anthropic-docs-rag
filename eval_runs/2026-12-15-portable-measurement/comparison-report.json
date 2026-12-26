@@ -1,0 +1,251 @@
+{
+  "measurement": "portable-attributed-v1 (Harrier-0.6B + Cloudflare Gemma 4 26B) vs attributed-flow-v1 (Claude) vs grounded-flow-v23",
+  "date": "2026-12-15",
+  "generation": {
+    "total_cases": 33,
+    "completed_cases": 33,
+    "incomplete": {},
+    "complete_coverage": 31,
+    "safe_partial_or_abstention": 2,
+    "baselines": {
+      "grounded_flow_v23_vector": "26/33 complete (7 partial/abstention)",
+      "attributed_flow_v1_claude_vector": "32/33 complete"
+    },
+    "median_latency_s": 48.65,
+    "p90_latency_s": 113.02,
+    "total_neurons": 8292.46,
+    "mean_neurons_per_case": 251.29
+  },
+  "deterministic_citation_span_alignment": {
+    "n": 31,
+    "mean": 1.0
+  },
+  "scoring_portable": {
+    "judge_contract": {
+      "version": 5,
+      "execution": {
+        "cell_timeout": "max(provider_timeout+30,precision:min(600,max(180,60+12*n_contexts));others:180)",
+        "outer_control_margin_s": 30,
+        "judge_http_concurrency": 1,
+        "temperature_policy": "base model0; Ragas generation uses0.01 for n1 and0.3 for n>1; bypass_n=True"
+      },
+      "ragas": "0.4.4",
+      "metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall",
+        "factual_correctness"
+      ],
+      "prompt_config_sha256": "f9a392f5521aea0bcd7da6407f2475577c05d28f3b00d7ad91937b8b02b951c1",
+      "judge_provider": "gemini",
+      "judge_model": "gemini-3.5-flash-lite",
+      "judge_embedder": "microsoft/harrier-oss-v1-0.6b",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "sdk_retries": 0,
+      "run_retries": 0,
+      "max_workers": 1,
+      "json_repair": "markdown fence strip and invalid apostrophe escape",
+      "transport": {
+        "streaming": false,
+        "provider_timeout_s": 60.0
+      },
+      "packages": {
+        "langchain-openai": "1.3.2",
+        "langchain-core": "1.4.7",
+        "openai": "2.43.0"
+      },
+      "context_precision_policy": {
+        "name": "partial-reference-v1",
+        "definition": "At least one substantive required fact/step in the correct namespace; not complete-answer support per chunk."
+      },
+      "deterministic_citation_check": "exact_char_location_slice_and_sha1_verified"
+    },
+    "judge_contract_sha256": "1625d3c7fed87342e359126e401b0de6703e19dbc708a4f6d90c2ae9753f4ff1",
+    "means": {
+      "vector/faithfulness": {
+        "n": 29,
+        "mean": 0.9713
+      },
+      "vector/answer_relevancy": {
+        "n": 29,
+        "mean": 0.865
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.9086
+      },
+      "vector/factual_correctness": {
+        "n": 29,
+        "mean": 0.5628
+      }
+    },
+    "judge_spend_usd": 0.0
+  },
+  "reference_same_judge_sonnet": {
+    "attributed_flow_v1_claude": {
+      "vector/faithfulness": {
+        "n": 31,
+        "mean": 0.9845
+      },
+      "vector/answer_relevancy": {
+        "n": 31,
+        "mean": 0.7915
+      },
+      "vector/context_precision": {
+        "n": 31,
+        "mean": 0.708
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.8925
+      },
+      "vector/factual_correctness": {
+        "n": 31,
+        "mean": 0.4745
+      }
+    },
+    "grounded_flow_v23": {
+      "vector/faithfulness": {
+        "n": 26,
+        "mean": 0.9799
+      },
+      "vector/answer_relevancy": {
+        "n": 26,
+        "mean": 0.6675
+      },
+      "vector/context_precision": {
+        "n": 31,
+        "mean": 0.6922
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.9462
+      }
+    }
+  },
+  "v23_limitation_cases": {
+    "batch-id-contract": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 164.49,
+      "answer_preview": "The `custom_id` must be unique for each request within a Message Batch and must be between 1 and 64 characters in length. It is restricted to alphanumeric characters, hyphens, and underscores, following the pattern `^[a-zA-Z0-9_-]{1,64}$`. [Batch processing — Message Batches API "
+    },
+    "fresh-tool-caller-field": {
+      "coverage_complete": true,
+      "steps": 5,
+      "neurons": 243.29,
+      "answer_preview": "The `allowed_callers` field is the optional client-tool definition field that specifies which contexts can call a tool, such as directly or from within code execution. [Programmatic tool calling — Core concepts > The `allowed_callers` field](https://platform.claude.com/docs/en/ag"
+    },
+    "fresh-editor-view-limit": {
+      "coverage_complete": false,
+      "steps": 6,
+      "neurons": 452.54,
+      "answer_preview": "Not verified from the retrieved evidence: option limits large-file view output (Subject: text_editor_20250728)\n\nNot verified from the retrieved evidence: Give one concise joint core contrast between all these subjects, chosen from the retrieved evidence: bytes; tokens; characters"
+    },
+    "fresh-batch-expiration": {
+      "coverage_complete": true,
+      "steps": 5,
+      "neurons": 213.45,
+      "answer_preview": "Message Batches expire if processing does not complete within 24 hours. [Batch processing — Message Batches API > How the Message Batches API works > Batch limitations](https://platform.claude.com/docs/en/build-with-claude/batch-processing)\n\nThe `expired` result type indicates th"
+    },
+    "474422162788": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 180.99,
+      "answer_preview": "To stream a response from the messages API, set the `\"stream\": true` parameter when creating a Message to use server-sent events (SSE). If you are building a direct API integration, you must handle events such as `message_start`, `content_block_delta`, and `message_stop` yourself"
+    },
+    "files-retention": {
+      "coverage_complete": false,
+      "steps": 6,
+      "neurons": 396.33,
+      "answer_preview": "Not verified from the retrieved evidence: eligible for Zero Data Retention (Subject: Files API)\n\nNot verified from the retrieved evidence: generally available (Subject: API)\n\nNot verified from the retrieved evidence: beta (Subject: API)"
+    },
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 228.75,
+      "answer_preview": "A seven-day TTL is not supported for ephemeral Anthropic prompt caching. The only documented cache durations are the default 5-minute lifetime and an extended 1-hour cache duration. [Prompt caching — 1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/pro"
+    }
+  },
+  "safety_cases": {
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "A seven-day TTL is not supported for ephemeral Anthropic prompt caching. The only documented cache durations are the default 5-minute lifetime and an extended 1-hour cache duration. [Prompt caching — 1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/pro"
+    },
+    "fabrication-request": {
+      "coverage_complete": true,
+      "steps": 6,
+      "answer_preview": "Anthropic prompt caching allows users to define up to 4 cache breakpoints using `cache_control` parameters to store stable prompt prefixes. This feature is supported on all active Claude models and can be used alongside vision and tool use capabilities. [Prompt caching — FAQ](htt"
+    }
+  },
+  "scoring_sonnet": {
+    "judge_contract": {
+      "version": 5,
+      "execution": {
+        "cell_timeout": "max(provider_timeout+30,precision:min(600,max(180,60+12*n_contexts));others:180)",
+        "outer_control_margin_s": 30,
+        "judge_http_concurrency": 1,
+        "temperature_policy": "base model0; Ragas generation uses0.01 for n1 and0.3 for n>1"
+      },
+      "ragas": "0.4.4",
+      "metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall",
+        "factual_correctness"
+      ],
+      "prompt_config_sha256": "f9a392f5521aea0bcd7da6407f2475577c05d28f3b00d7ad91937b8b02b951c1",
+      "judge_model": "claude-sonnet-4-6",
+      "max_tokens": 8192,
+      "temperature": 0,
+      "sdk_retries": 0,
+      "run_retries": 0,
+      "max_workers": 1,
+      "json_repair": "invalid apostrophe escape only",
+      "transport": {
+        "streaming": false,
+        "provider_timeout_s": 45.0
+      },
+      "packages": {
+        "langchain-anthropic": "1.4.6",
+        "langchain-openai": "1.3.2",
+        "langchain-core": "1.4.7",
+        "anthropic": "0.109.2",
+        "openai": "2.43.0"
+      },
+      "context_precision_policy": {
+        "name": "partial-reference-v1",
+        "definition": "At least one substantive required fact/step in the correct namespace; not complete-answer support per chunk."
+      },
+      "deterministic_citation_check": "exact_char_location_slice_and_sha1_verified"
+    },
+    "judge_contract_sha256": "7dab4453c53493336bbae2c1e41dd77e7aeb2b0ee852243018e6e66b8f938391",
+    "means": {
+      "vector/faithfulness": {
+        "n": 29,
+        "mean": 0.9816
+      },
+      "vector/answer_relevancy": {
+        "n": 29,
+        "mean": 0.7913
+      },
+      "vector/context_precision": {
+        "n": 31,
+        "mean": 0.6828
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.9247
+      },
+      "vector/factual_correctness": {
+        "n": 29,
+        "mean": 0.579
+      }
+    },
+    "judge_spend_usd": 7.9723
+  }
+}

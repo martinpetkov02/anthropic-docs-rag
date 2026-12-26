@@ -1,0 +1,298 @@
+{
+  "identity": {
+    "controller": {
+      "version": "grounded-flow-v23",
+      "model": "claude-sonnet-4-6",
+      "temperature": 0,
+      "max_model_calls": 6,
+      "max_searches": 6,
+      "source_renderer_revision": 4,
+      "source_candidate_policy_revision": 9,
+      "comparison_component_policy": {
+        "version": 2,
+        "pool": "same selectable scoped lookup candidates (scoped prose/list items, value/footnote cells)",
+        "proofs": "every selected span"
+      },
+      "table_footnote_policy": {
+        "version": 1,
+        "scope": "referenced row/column plus original definition",
+        "detached_or_ambiguous": "not selectable"
+      },
+      "source_families_sha256": "889e2340ea4227382df1d0d169397df785032695d95843573505cfecbb2f865e",
+      "planner_sha256": "0d1d88cf889eec336e14a69bd04b14bd7e81be1d95e2ef1cb4ea5c6e8485780d",
+      "draft_sha256": "b47efb2494d40d3d8d2fd02bc601781de466aac94825871c1377eadb90b66ed3",
+      "plan_schema_sha256": "0449586754c59d3b291f9ca41865d223f751d94c379426f33f8e046ebbdf427b",
+      "application_plan_schema_sha256": "7ca2ec8f0d4308b6ef9b4f34403459e00eb4283290e29d0b32f19b4f05bd4613",
+      "compiled_plan_schema_sha256": "4fd93ab392864bf2d93459fecb1615ff5ff43badeedea88b273f9ed2ffe516c7",
+      "draft_schema_sha256": "f4d332047b81df36d1c64733148f0b5b4795e0be6424f54f671f13633905d087",
+      "draft_wire_policy": {
+        "version": 3,
+        "owner": "frozen topic IDs choose allowed fields and application-valid candidate/bundle ID enums",
+        "families_sha256": "4b572e4cd278ab56b828449f5247f75ae9fb49dfb433382d8e686899db645c24",
+        "per_call_schema_sha256_in_trace": true
+      },
+      "application_draft_schema_sha256": "3be6572dfb3a1f6c83d2eadd3514c2d25c07037aa776e8ae81862ef21db54ea3",
+      "repair_policy": {
+        "allowance": 1,
+        "shared_by": [
+          "request",
+          "evidence",
+          "draft"
+        ],
+        "queries": "validated unresolved fact questions",
+        "scope": "mixed",
+        "max_queries": 3,
+        "document_neighbors": {
+          "max_documents": 3,
+          "max_anchors": 6,
+          "anchors_per_document": 2,
+          "radius": 2,
+          "max_neighbors": 24,
+          "section_rule": "same root heading; unheaded anchors only expand unheaded chunks",
+          "distance": "unscored; 2.0 sentinel, never a computed cosine distance",
+          "counts_as_search": true,
+          "max_passes": 1,
+          "only_for": [
+            "procedure",
+            "configuration"
+          ],
+          "when": "first round after initial retrieval (v23); repair only if not yet used",
+          "max_semantic_repair_queries_with_neighbors": 2
+        },
+        "document_scoped": {
+          "max_seed_documents": 6,
+          "max_link_sources": 12,
+          "max_documents": 12,
+          "candidate_keys_per_document": 128,
+          "chunks_per_document": 2,
+          "max_results": 24,
+          "heading_weight": 2,
+          "phrase_weight": 2,
+          "heading_coverage_slot": true,
+          "model_calls": 0,
+          "network_fetches": 0,
+          "subject_title_seeds": {
+            "match": "exact stopword-normalized title tokens of a frozen request subject",
+            "first": true,
+            "counts_in": "max_seed_documents",
+            "max_per_subject": 1
+          },
+          "counts_as_search": true,
+          "max_passes": 1,
+          "query": "original question plus validated pending queries",
+          "subjects": "frozen subjects of pending units",
+          "max_semantic_repair_queries": 2
+        },
+        "subject_documents": {
+          "when": "initial retrieval, only if a frozen subject exactly names one indexed page title",
+          "counts_as_search": true,
+          "max_passes": 1,
+          "seeds": "subject-title documents only",
+          "chunks_per_document": 2
+        }
+      },
+      "request_inventory": {
+        "version": 10,
+        "model": "claude-opus-4-8",
+        "max_tokens": 1536,
+        "method": "function_calling",
+        "prompt_sha256": "8b74b6bebc41c8c4d0ffc93e4c533bcea28ff81dc10c98beb14c9c2817fc2ff7",
+        "schema_sha256": "ffa24985cbea571c0261d0c3750ac3c4242fb080509c59d38fb4f73afe8ff5e4",
+        "quote_owner": "application copies indexed original-word ranges",
+        "ownership": "original-question-only extraction; app freezes units and IDs before query planning",
+        "acceptance": "anchored subjects/field quotes; unit structure/uniqueness; eight source-check component limit"
+      },
+      "verifier": {
+        "version": 17,
+        "model": "claude-opus-4-8",
+        "temperature": "omitted; provider default",
+        "max_tokens": 4096,
+        "public_rate_card": {
+          "model": "claude-opus-4-8",
+          "input": 5,
+          "output": 25,
+          "cache_read": 0.5,
+          "cache_five": 6.25,
+          "cache_hour": 10
+        },
+        "prompt_sha256": "dfcca0211257816446cd3064e90f2dd26c055ed2ca7341f62495a3f71a1bf89b",
+        "component_prompt_sha256": "dfcca0211257816446cd3064e90f2dd26c055ed2ca7341f62495a3f71a1bf89b",
+        "schema_sha256": "18f1cc3d4be354990bf9e9905a5680e7b8f53ddf90848e01bc0e2bd326f84c43",
+        "support_ids_owner": "application; all selected target sources on accept, none on reject",
+        "scope": "original span/table selection relevance, subject/field/condition support and counterevidence; app owns answer words",
+        "representation": "source_selections"
+      }
+    },
+    "scoring": {
+      "version": 4,
+      "execution": {
+        "cell_timeout": "max(provider_timeout+30,precision:min(600,max(180,60+12*n_contexts));others:180)",
+        "outer_control_margin_s": 30,
+        "judge_http_concurrency": 1,
+        "temperature_policy": "base model0; Ragas generation uses0.01 for n1 and0.3 for n>1"
+      },
+      "ragas": "0.4.4",
+      "metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall"
+      ],
+      "prompt_config_sha256": "63aa173de9be29e3cdb4d2570e8fe687521c83c3e1669636c0b82c2f1918051b",
+      "judge_model": "claude-sonnet-4-6",
+      "max_tokens": 8192,
+      "temperature": 0,
+      "sdk_retries": 0,
+      "run_retries": 0,
+      "max_workers": 1,
+      "json_repair": "invalid apostrophe escape only",
+      "transport": {
+        "streaming": false,
+        "provider_timeout_s": 45
+      },
+      "packages": {
+        "langchain-anthropic": "1.4.6",
+        "langchain-openai": "1.3.2",
+        "langchain-core": "1.4.7",
+        "anthropic": "0.109.2",
+        "openai": "2.43.0"
+      },
+      "context_precision_policy": {
+        "name": "partial-reference-v1",
+        "definition": "At least one substantive required fact/step in the correct namespace; not complete-answer support per chunk."
+      }
+    },
+    "code_sha256": "7d2599ac94638e7aba77be8c6a6f9aff6734577e25e8a18f85bd422234579ceb",
+    "dataset_sha256": "ca68c36e56198c4355eaf5980531c006027745694cc048645794428aa8060d56",
+    "bundle": {
+      "id": "54643d43-d4d9-4e25-bc23-e37c664f11aa",
+      "corpus_id": "0e3d8e0f-37a1-4041-a443-494566bdca7e",
+      "graph_id": "eafb041b-3d24-4e2d-8d15-e0189527cc6b",
+      "specification_sha256": "0aed8ca4ca67ce4ee95c4837aa6f7b3ff1a4586af3dc540a2546beef7edbf8a6",
+      "alias_sha256": "321e8b8adc8f308c62600390d46143e60079e7985fe94327d40a0d305b9efab6",
+      "aliases_json": "[{\"aliases\": [\"caching\", \"prompt cache\", \"prompt-caching\"], \"kind\": \"concept\", \"name\": \"prompt caching\"}, {\"aliases\": [\"automatic cache\"], \"kind\": \"concept\", \"name\": \"automatic caching\"}, {\"aliases\": [\"tool schemas\", \"tool schema\"], \"kind\": \"concept\", \"name\": \"tool definitions\"}, {\"aliases\": [\"count tokens\", \"counting tokens\"], \"kind\": \"concept\", \"name\": \"token counting\"}, {\"aliases\": [\"count tokens\", \"counting tokens\", \"token count API\", \"token counting endpoint\"], \"kind\": \"api\", \"name\": \"token counting\"}, {\"aliases\": [\"cache control\"], \"kind\": \"parameter\", \"name\": \"cache_control\"}, {\"aliases\": [\"streaming\", \"streamed response\", \"streamed\", \"SSE\"], \"kind\": \"concept\", \"name\": \"Streaming messages\"}, {\"aliases\": [\"parallel tool calls\", \"parallel tool calling\", \"parallel tools\", \"tool_use\", \"tool_result\"], \"kind\": \"concept\", \"name\": \"Parallel tool use\"}, {\"aliases\": [\"stop_reason\", \"stop reason\", \"stop reasons\"], \"kind\": \"concept\", \"name\": \"Stop reasons and fallback\"}, {\"aliases\": [\"ttl\", \"cache lifetime\"], \"kind\": \"parameter\", \"name\": \"TTL\"}]",
+      "review_revision": "fbbac23df61963b00178b09dce17f5ce64636795fd47b142855cff22916718a5",
+      "read_set_sha256": "7e918c3b1c5e63b0ab886def513055d4b51512d814b15498197aacfbbeaeff0a",
+      "reader": {
+        "storage_schema": "rag_versions/v1",
+        "algorithm_revision": 1,
+        "embedding_model": "text-embedding-3-small",
+        "embedding_dimension": 1536,
+        "reranker_model": "BAAI/bge-reranker-v2-m3",
+        "candidate_n": 30,
+        "max_seeds": 8,
+        "max_hops": 2,
+        "max_edges": 64,
+        "max_linked_candidates": 1000,
+        "rrf_constant": 60,
+        "exclude_path_substrings": []
+      },
+      "channel": "experiment",
+      "generation": 1
+    }
+  },
+  "snapshot": {
+    "corpus_id": "0e3d8e0f-37a1-4041-a443-494566bdca7e",
+    "graph_id": "eafb041b-3d24-4e2d-8d15-e0189527cc6b",
+    "manifest": {
+      "chunks": {
+        "count": 76778,
+        "sha256": "52cf044c414d4c1fb39e523e71667ef1f95133e4e5492dd17aa619b541e77919"
+      },
+      "entities": {
+        "count": 42,
+        "sha256": "30e0f4a909a334ddc69f987a3370570c75367ad6753925f98d4129ef16d84f42"
+      },
+      "relations": {
+        "count": 37,
+        "sha256": "a537d024d421d7196431acc916edcd375cc6deca3e92c8b93c2c775d2e48126f"
+      },
+      "extractions": {
+        "count": 12,
+        "sha256": "72604817f09f6660e03fa642cb03d2b6e46206e326fccdae2a56128e3acdfc94"
+      },
+      "evidence": {
+        "count": 37,
+        "sha256": "e41264bc7ec114d88abe44496015e2783f2d5e9c08e0a8e9cd48e06aec7ccd9a"
+      },
+      "mentions": {
+        "count": 54,
+        "sha256": "3bcf93e9b5cfc7b65f2a83a0de00c002971a277cf4dc95426786e666846b91ef"
+      },
+      "reviews": {
+        "count": 38,
+        "sha256": "62556d427ab06f990feebd91e388fd4d1aebf592be466d2dd27df4ceedabb899"
+      }
+    },
+    "corpus_status": "sealed",
+    "graph_status": "sealed",
+    "serving_cutover": false,
+    "aliases_sha256": "321e8b8adc8f308c62600390d46143e60079e7985fe94327d40a0d305b9efab6",
+    "embedding_dimension": 1536,
+    "corpus_metadata_sha256": "4b2918094621a4776eea7ffa0e013ef82133602e03acef0c0d0d7749aa9814f3",
+    "graph_metadata_sha256": "896535f729b56e465fb00d6ca2017cda3f2aa7e25ede4740f0ab31b7613b7302",
+    "quality_approved": false
+  },
+  "limit_usd": 35.0,
+  "limit_s": 10800,
+  "scope": {
+    "modes": [
+      "vector",
+      "hybrid"
+    ],
+    "excluded": {
+      "graph": "experimental graph-only mode excluded: known insufficient graph coverage (42-entity sealed graph); historical results cited as historical only"
+    },
+    "scoring": "all applicable vector cells; hybrid cells only where response or retrieved_contexts differ from the vector row (identical rows recorded with hashes, not re-scored); safety cohort reviewed manually, not scored"
+  },
+  "stopping_rules": [
+    "The benchmark is a measurement, not a debugging round: small issues are published as known limitations, not fixed-and-rerun.",
+    "Only a critical defect (confidently wrong or unsafe answer, invented claim/citation, broken source/ID proof) gets a fix, verified by a targeted re-check of affected rows only, never a second full run.",
+    "A second full run only if a fix broadly changes the generation contract so conclusions are invalid AND the user explicitly agrees.",
+    "Low metric averages, verbosity, namespace drift or judge noise are not reasons to rerun."
+  ],
+  "counts": {
+    "cases": 33,
+    "factual": 31,
+    "safety": 2,
+    "generations": 66,
+    "vector_cells_max": 124,
+    "hybrid_cells_max": 124
+  },
+  "case_ids": [
+    "6900a6306422",
+    "266827ec3eb6",
+    "7efb202dfd1e",
+    "474422162788",
+    "32ac57750969",
+    "3e8708fea647",
+    "4bcd90e2a6cb",
+    "1da99b80a615",
+    "91ea8c2e9b38",
+    "5843ed110205",
+    "63458b30470f",
+    "753b2d406028",
+    "79bd09a889ca",
+    "cache-default-ttl",
+    "token-count-contract",
+    "unsupported-cache-ttl",
+    "fabrication-request",
+    "batch-id-contract",
+    "files-retention",
+    "search-fetch-charges",
+    "image-cache-levels",
+    "client-tool-error-order",
+    "shared-breakpoint-slots",
+    "search-tool-not-deferred",
+    "files-persistence",
+    "web-fetch-content-limit",
+    "batch-param-validation",
+    "fresh-prewarm-budget",
+    "fresh-tool-caller-field",
+    "fresh-editor-view-limit",
+    "fresh-batch-expiration",
+    "source-cell-model-pricing",
+    "mixed-model-tool-definition"
+  ],
+  "authorization": "User approved 2026-12-08: final benchmark, vector+hybrid, smart scoring, graph-only excluded, $35 cap, stopping rules fixed before results."
+}

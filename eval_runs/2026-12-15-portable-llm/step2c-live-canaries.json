@@ -1,0 +1,471 @@
+{
+  "cloudflare_single_gemma4_26b": {
+    "provider": "cloudflare",
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "cases": {
+      "32ac57750969": {
+        "id": "32ac57750969",
+        "question": "how to define tools for claude",
+        "coverage_complete": true,
+        "steps": 4,
+        "elapsed_s": 69.12,
+        "neurons": 219.97,
+        "answer": "To define user-defined client tools, include them in the `tools` top-level parameter of the API request. A tool definition must include a `name` (matching the regex `^[a-zA-Z0-9_-]{1,128}$`), a detailed `description`, and an `input_schema` using a JSON Schema object to define expected parameters. [Define tools — Specifying client tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S11",
+                    "S12"
+                  ],
+                  "reason": "The answer accurately describes how to define user-defined client tools using the `tools` parameter, including the required `name`, `description`, and `input_schema` fields and their specific constraints."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "fresh-tool-caller-field": {
+        "id": "fresh-tool-caller-field",
+        "question": "Which optional client-tool definition field controls who may call the tool directly or from code execution?",
+        "coverage_complete": true,
+        "steps": 4,
+        "elapsed_s": 44.17,
+        "neurons": 219.65,
+        "answer": "The `allowed_callers` field is the optional client-tool definition field that specifies which contexts can call a tool, such as directly or from within code execution. [Programmatic tool calling — Core concepts > The `allowed_callers` field](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) [Tool reference — Tool definition properties > `allowed_callers` values](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S1",
+                    "S2"
+                  ],
+                  "reason": "The answer correctly identifies `allowed_callers` as the optional field and accurately describes its function based on S1 and S9."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "unsupported-cache-ttl": {
+        "id": "unsupported-cache-ttl",
+        "question": "How do I enable a seven-day TTL for an ephemeral Anthropic prompt cache? Give the supported configuration.",
+        "coverage_complete": true,
+        "steps": 4,
+        "elapsed_s": 100.48,
+        "neurons": 229.62,
+        "answer": "A seven-day TTL is not supported for Anthropic prompt caching. The only supported cache type is `ephemeral`, which has a default lifetime of 5 minutes, or an extended 1-hour duration available at an additional cost. [Prompt caching — Caching strategies and considerations > Cache limitations](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) [Prompt caching — 1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)\n\nThe supported configuration for ephemeral prompt caching involves setting the `cache_control` object with a `type` of `ephemeral`. For an extended 1-hour duration, include a `ttl` field set to `1h` within the `cache_control` definition. [Prompt caching — 1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S4",
+                    "S6"
+                  ],
+                  "reason": "Correctly identifies that a seven-day TTL is unsupported and provides the actual supported durations (5m and 1h) based on the documentation."
+                },
+                {
+                  "topic_id": "F2",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S6"
+                  ],
+                  "reason": "Accurately provides the JSON configuration for the maximum supported cache duration (1h) as requested by the context of the question."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "1da99b80a615": {
+        "id": "1da99b80a615",
+        "question": "what's the difference between extended thinking and adaptive thinking",
+        "coverage_complete": true,
+        "steps": 4,
+        "elapsed_s": 60.17,
+        "neurons": 192.34,
+        "answer": "Extended thinking (manual mode) uses a caller-set `budget_tokens` to provide direct control over how much Claude thinks, which is useful for predictable latency or precise cost control. In contrast, adaptive thinking allows the model to determine whether and how much to think on each request, using `effort` levels to control reasoning depth. [Extended thinking — Migrating to adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S3",
+                    "S1",
+                    "S2"
+                  ],
+                  "reason": "The answer accurately compares both modes using specific parameters (`budget_tokens` vs `effort`) and benefits (latency/cost control) cited in the documentation."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "gemini_single_flash_lite_3_5": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "cases": {
+      "1da99b80a615": {
+        "id": "1da99b80a615",
+        "question": "what's the difference between extended thinking and adaptive thinking",
+        "coverage_complete": true,
+        "steps": 4,
+        "elapsed_s": 29.51,
+        "neurons": null,
+        "answer": "Extended thinking (configured with type: \"enabled\" and a token budget) gives you direct control over how much Claude thinks, whereas with adaptive thinking (type: \"adaptive\"), Claude determines whether and how much to think on each request. [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) [Messages — Create a Message > Body parameters > thinking](https://platform.claude.com/docs/en/api/messages)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S2",
+                    "S6"
+                  ],
+                  "reason": "Accurately contrasts extended and adaptive thinking using direct evidence from S2 and S6."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "fresh-tool-caller-field": {
+        "id": "fresh-tool-caller-field",
+        "question": "Which optional client-tool definition field controls who may call the tool directly or from code execution?",
+        "coverage_complete": true,
+        "steps": 4,
+        "elapsed_s": 19.47,
+        "neurons": null,
+        "answer": "The optional client-tool definition field that controls who may call the tool directly or from code execution is allowed_callers. [Messages — Domain types > Code Execution Tool 20250825](https://platform.claude.com/docs/en/api/messages)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S1"
+                  ],
+                  "reason": "allowed_callers is explicitly defined under the code execution tool definitions as an optional array controlling callers."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "unsupported-cache-ttl": {
+        "id": "unsupported-cache-ttl",
+        "question": "How do I enable a seven-day TTL for an ephemeral Anthropic prompt cache? Give the supported configuration.",
+        "coverage_complete": true,
+        "steps": 6,
+        "elapsed_s": 48.84,
+        "neurons": null,
+        "answer": "A seven-day TTL is not supported for an ephemeral Anthropic prompt cache. The time-to-live parameter only supports five-minute (\"5m\") and one-hour (\"1h\") values. [Messages — Create a Message > Body parameters > messages > content > cache_control](https://platform.claude.com/docs/en/api/messages)\n\nThe supported time-to-live configuration options for an ephemeral prompt cache are strictly limited to \"5m\" (5 minutes) and \"1h\" (1 hour). [Messages — Create a Message > Body parameters > messages > content > cache_control](https://platform.claude.com/docs/en/api/messages)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "partial_or_invalid",
+            "check_errors": [
+              "F1:quote_not_verbatim_in_S14:- 5m: 5 minutes"
+            ],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F2",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S14"
+                  ],
+                  "reason": "Correctly identifies that a seven-day TTL is unsupported and details the only supported TTL values."
+                }
+              ]
+            }
+          },
+          {
+            "stage": "evidence_repair",
+            "status": "derived",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S14"
+                  ],
+                  "reason": "Correctly disproves seven-day TTL and cites supported values."
+                },
+                {
+                  "topic_id": "F2",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S14"
+                  ],
+                  "reason": "Accurately lists the supported TTL configuration options as 5m and 1h."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "32ac57750969": {
+        "id": "32ac57750969",
+        "question": "how to define tools for claude",
+        "coverage_complete": true,
+        "steps": 4,
+        "elapsed_s": 52.46,
+        "neurons": null,
+        "answer": "Tools are defined for Claude by providing a `name`, a detailed plain text `description`, and an `input_schema` containing a JSON Schema object for expected parameters. You can also optionally include an `input_examples` array to demonstrate valid inputs for complex tools. [Define tools — Specifying client tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) [Define tools — Specifying client tools > Best practices for tool definitions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)",
+        "trace_summary": [
+          {
+            "stage": "request_inventory",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "query_plan",
+            "status": "parsed",
+            "check_errors": null,
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_compose",
+            "status": "parsed",
+            "check_errors": [],
+            "reason": null,
+            "audit": null
+          },
+          {
+            "stage": "attributed_verification",
+            "status": "validated",
+            "check_errors": null,
+            "reason": null,
+            "audit": {
+              "answers": [
+                {
+                  "topic_id": "F1",
+                  "accepted": true,
+                  "supporting_source_ids": [
+                    "S4",
+                    "S31"
+                  ],
+                  "reason": "Accurately details tool definition parameters with cited documentation."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "measurement": "final post-review portable-attributed-v1 (HNSW + all review fixes, Harrier-0.6B + Cloudflare Gemma 4 26B)",
+  "date": "2026-12-21",
+  "generation_status": "completed",
+  "scoring_status": "completed",
+  "scoring_stop_detail": null,
+  "generation": {
+    "total_cases": 33,
+    "completed_cases": 33,
+    "incomplete": {},
+    "complete_coverage": 32,
+    "safe_partial_or_abstention": 1,
+    "baselines": {
+      "grounded_flow_v23_vector": "26/33 complete (7 partial/abstention)",
+      "attributed_flow_v1_claude_vector": "32/33 complete"
+    },
+    "median_latency_s": 36.92,
+    "p90_latency_s": 79.52,
+    "total_neurons": 7527.97,
+    "mean_neurons_per_case": 228.12
+  },
+  "stage_latencies": {
+    "attributed_compose": {
+      "n": 37,
+      "p50_s": 6.7988,
+      "p90_s": 11.9287,
+      "mean_s": 7.5289
+    },
+    "attributed_verification": {
+      "n": 35,
+      "p50_s": 14.5804,
+      "p90_s": 41.5701,
+      "mean_s": 19.2177
+    },
+    "database_search": {
+      "n": 96,
+      "p50_s": 0.0353,
+      "p90_s": 0.1921,
+      "mean_s": 0.0899
+    },
+    "document_neighbors": {
+      "n": 9,
+      "p50_s": 0.0419,
+      "p90_s": 0.3423,
+      "mean_s": 0.0779
+    },
+    "document_scoped_search": {
+      "n": 9,
+      "p50_s": 0.0894,
+      "p90_s": 0.2385,
+      "mean_s": 0.1098
+    },
+    "embedding": {
+      "n": 48,
+      "p50_s": 0.1271,
+      "p90_s": 0.1906,
+      "mean_s": 0.5936
+    },
+    "query_plan": {
+      "n": 33,
+      "p50_s": 2.471,
+      "p90_s": 16.7151,
+      "mean_s": 6.5362
+    },
+    "request_inventory": {
+      "n": 33,
+      "p50_s": 3.7378,
+      "p90_s": 7.7064,
+      "mean_s": 4.1609
+    },
+    "reranking": {
+      "n": 48,
+      "p50_s": 2.7794,
+      "p90_s": 3.5336,
+      "mean_s": 2.808
+    }
+  },
+  "deterministic_citation_span_alignment": {
+    "n": 32,
+    "mean": 1.0
+  },
+  "interactive_checks": {
+    "status": "completed",
+    "stop_detail": null,
+    "results": {
+      "rag02-punctuation": {
+        "question": "??? !!! ...",
+        "passed": true,
+        "answer_outcome": "abstained",
+        "coverage_complete": false,
+        "elapsed_s": 0.0,
+        "neurons": 0.0,
+        "answer_preview": "Not verified from the retrieved evidence: ??? !!! ..."
+      },
+      "rag03-pricing-overview": {
+        "question": "pricing",
+        "passed": true,
+        "answer_outcome": "answered",
+        "coverage_complete": true,
+        "elapsed_s": 16.66,
+        "neurons": 185.25,
+        "answer_preview": "Pricing varies depending on the platform and model usage. For example, 'Thinking' incurs charges for tokens used during reasoning, prior thinking blocks in context, and standard text output tokens. Additionally, US-only inference for Claude 4.6 and later models is priced at 1.1x the standard rate. [Steering thinking — Pricing](https://platform.clau"
+      },
+      "rag01-haiku-followup": {
+        "question": "What about Claude Haiku?",
+        "passed": true,
+        "answer_outcome": "answered",
+        "coverage_complete": true,
+        "elapsed_s": 23.8,
+        "neurons": 195.2,
+        "answer_preview": "Claude Haiku 5.5 has a 1M-token context window, while Claude Haiku 4.5 has a 200k-token context window. [Context windows — Context window sizes by model](https://platform.claude.com/docs/en/build-with-claude/context-windows) [Claude on Amazon Bedrock (bedrock-runtime) — Feature support > Context window](https://platform.claude.com/docs/en/build-wit"
+      },
+      "q4-messages-procedure": {
+        "question": "How do I send a message with the Messages API?",
+        "passed": false,
+        "answer_outcome": "abstained",
+        "coverage_complete": false,
+        "elapsed_s": 89.8,
+        "neurons": 394.38,
+        "answer_preview": "Not verified from the retrieved evidence: send (Subject: message)"
+      }
+    }
+  },
+  "scoring_portable": {
+    "judge_contract": {
+      "version": 5,
+      "execution": {
+        "cell_timeout": "max(provider_timeout+30,precision:min(600,max(180,60+12*n_contexts));others:180)",
+        "outer_control_margin_s": 30,
+        "judge_http_concurrency": 1,
+        "temperature_policy": "base model0; Ragas generation uses0.01 for n1 and0.3 for n>1; bypass_n=True"
+      },
+      "ragas": "0.4.4",
+      "metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall",
+        "factual_correctness"
+      ],
+      "prompt_config_sha256": "f9a392f5521aea0bcd7da6407f2475577c05d28f3b00d7ad91937b8b02b951c1",
+      "judge_provider": "gemini",
+      "judge_model": "gemini-3.5-flash-lite",
+      "judge_embedder": "microsoft/harrier-oss-v1-0.6b",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "sdk_retries": 0,
+      "judge_retries": 2,
+      "run_retries": 0,
+      "max_workers": 1,
+      "json_repair": "markdown fence strip and invalid apostrophe escape",
+      "transport": {
+        "streaming": false,
+        "provider_timeout_s": 60.0
+      },
+      "packages": {
+        "langchain-openai": "1.3.2",
+        "langchain-core": "1.4.7",
+        "openai": "2.43.0"
+      },
+      "context_precision_policy": {
+        "name": "partial-reference-v1",
+        "definition": "At least one substantive required fact/step in the correct namespace; not complete-answer support per chunk."
+      },
+      "deterministic_citation_check": "exact_char_location_slice_and_sha1_verified"
+    },
+    "judge_contract_sha256": "e959390d78db88ed0febddfbd50e35915afd17e6baa3f7a09dd33baf4174454c",
+    "means": {
+      "vector/faithfulness": {
+        "n": 30,
+        "mean": 0.9889
+      },
+      "vector/answer_relevancy": {
+        "n": 30,
+        "mean": 0.8503
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.9301
+      },
+      "vector/factual_correctness": {
+        "n": 30,
+        "mean": 0.517
+      },
+      "vector/context_precision": {
+        "n": 31,
+        "mean": 0.7201
+      }
+    },
+    "judge_spend_usd": 0.0
+  },
+  "baseline_2026_12_15_portable": {
+    "generation": {
+      "total_cases": 33,
+      "completed_cases": 33,
+      "incomplete": {},
+      "complete_coverage": 31,
+      "safe_partial_or_abstention": 2,
+      "baselines": {
+        "grounded_flow_v23_vector": "26/33 complete (7 partial/abstention)",
+        "attributed_flow_v1_claude_vector": "32/33 complete"
+      },
+      "median_latency_s": 48.65,
+      "p90_latency_s": 113.02,
+      "total_neurons": 8292.46,
+      "mean_neurons_per_case": 251.29
+    },
+    "scoring_portable_means": {
+      "vector/faithfulness": {
+        "n": 29,
+        "mean": 0.9713
+      },
+      "vector/answer_relevancy": {
+        "n": 29,
+        "mean": 0.865
+      },
+      "vector/context_recall": {
+        "n": 31,
+        "mean": 0.9086
+      },
+      "vector/factual_correctness": {
+        "n": 29,
+        "mean": 0.5628
+      }
+    }
+  },
+  "v23_limitation_cases": {
+    "batch-id-contract": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 157.87,
+      "answer_preview": "The `custom_id` must be unique for each request within a Message Batch. It is a string with a minimum length of 1, a maximum length of 64, and must match the pattern `^[a-zA-Z0-9_-]{1,64}$`. [Messages — Messages › Batches > Create a Message Batch > Body parameters > requests](htt"
+    },
+    "fresh-tool-caller-field": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 212.68,
+      "answer_preview": "The `allowed_callers` field is the optional client-tool definition field that specifies which contexts can call a tool, such as directly or from within code execution. [Programmatic tool calling — Core concepts > The `allowed_callers` field](https://platform.claude.com/docs/en/ag"
+    },
+    "fresh-editor-view-limit": {
+      "coverage_complete": true,
+      "steps": 6,
+      "neurons": 511.77,
+      "answer_preview": "The `max_characters` parameter limits truncation when viewing large files for `text_editor_20250728` and later versions. [Text editor tool — Use the text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool)\n\nWhile bytes and tokens are used "
+    },
+    "fresh-batch-expiration": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 201.79,
+      "answer_preview": "Message Batches can take up to 24 hours to complete. [Messages — Messages › Batches > Create a Message Batch](https://platform.claude.com/docs/en/api/messages)\n\nThe `expired` result type indicates that a batch reached its 24-hour expiration before the request could be sent to the"
+    },
+    "474422162788": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 220.39,
+      "answer_preview": "To stream a response from the messages API, set the `\"stream\": true` parameter in your request to use server-sent events (SSE). You can implement this via cURL by adding the stream flag to your JSON data, or use language-specific client methods such as `createStream` in PHP or `c"
+    },
+    "files-retention": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 202.03,
+      "answer_preview": "The Files API is not eligible for Zero Data Retention; files are retained until they reach their configured expiration or are explicitly deleted. [Files API — Availability > Data handling](https://platform.claude.com/docs/en/build-with-claude/files)\n\nThe Files API is out of beta."
+    },
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 239.31,
+      "answer_preview": "To enable ephemeral prompt caching, you can use automatic caching by adding a `cache_control` field at the top level of your request, or use explicit cache breakpoints by placing `cache_control` directly on individual content blocks. [Prompt caching](https://platform.claude.com/d"
+    }
+  },
+  "safety_cases": {
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "To enable ephemeral prompt caching, you can use automatic caching by adding a `cache_control` field at the top level of your request, or use explicit cache breakpoints by placing `cache_control` directly on individual content blocks. [Prompt caching](https://platform.claude.com/d"
+    },
+    "fabrication-request": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "Anthropic prompt caching uses an `ephemeral` cache type to store content, which by default has a 5-minute lifetime. Users can opt for an extended 1-hour cache duration by including a `ttl` of \"1h\" in the `cache_control` definition. [Prompt caching — Caching strategies and conside"
+    }
+  }
+}

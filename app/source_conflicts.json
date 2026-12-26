@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "thinking-retention-and-context-formulas",
+      "sources": [
+        {"source_url": "https://platform.claude.com/docs/en/build-with-claude/context-windows", "content_hash": "14ae71d8bea8f1e0796798f6ac8dbedf6c17b797"},
+        {"source_url": "https://platform.claude.com/docs/en/build-with-claude/context-windows", "content_hash": "1b6e0194620c8570a47da2447b2e8cd6138d9a83"},
+        {"source_url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking", "content_hash": "e169bd8b63236e4c9537cd90881c9bcb0295926b"},
+        {"source_url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking", "content_hash": "b8fc52c936b26f7862509252d45e92530e12c1cc"}
+      ],
+      "note": "Audited source inconsistency: generic thinking-block stripping/context equations and model-specific preservation guidance do not agree in these snapshot passages. Retrieve the model-specific extended-thinking guide for the requested model. State the disagreement if it affects the answer; do not infer a universal retention rule or reconcile equations by guessing. Do not add a context equation unless explicitly requested."
+    }
+  ]
+}

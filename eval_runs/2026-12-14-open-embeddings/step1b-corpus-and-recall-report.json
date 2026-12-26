@@ -1,0 +1,98 @@
+{
+  "old_snapshot_untouched": true,
+  "active_channels_untouched": [
+    [
+      "experiment",
+      "54643d43-d4d9-4e25-bc23-e37c664f11aa",
+      1
+    ]
+  ],
+  "new_corpus": {
+    "corpus_id": "b706b010-2026-4d15-b001-000000001024",
+    "rows": 76778,
+    "elapsed_s": 3848.23,
+    "vector_column_size": "300 MB"
+  },
+  "new_bundle": {
+    "graph_id": "a706b010-2026-4d15-b002-000000001024",
+    "bundle_id": "e91f68cd-3689-4d54-86cd-189bc1cb2aaf",
+    "reader": {
+      "storage_schema": "rag_versions/v1",
+      "algorithm_revision": 1,
+      "embedding_model": "microsoft/harrier-oss-v1-0.6b",
+      "embedding_dimension": 1024,
+      "reranker_model": "BAAI/bge-reranker-v2-m3",
+      "candidate_n": 30,
+      "max_seeds": 8,
+      "max_hops": 2,
+      "max_edges": 64,
+      "max_linked_candidates": 1000,
+      "rrf_constant": 60,
+      "exclude_path_substrings": []
+    },
+    "reused": false
+  },
+  "new_snapshot_verified": true,
+  "full_76k_retrieval_eval": {
+    "provider_spend_usd": 0,
+    "round1_approved_chunk_recall": "80/91 (87.9%)",
+    "round1_approved_url_recall": "41/47 (87.2%)",
+    "cases_missing_round1_chunk": [
+      [
+        "266827ec3eb6",
+        "2/3",
+        []
+      ],
+      [
+        "753b2d406028",
+        "6/7",
+        []
+      ],
+      [
+        "79bd09a889ca",
+        "3/4",
+        []
+      ],
+      [
+        "token-count-contract",
+        "1/2",
+        []
+      ],
+      [
+        "client-tool-error-order",
+        "0/3",
+        [
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
+          "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+        ]
+      ],
+      [
+        "files-persistence",
+        "1/2",
+        []
+      ],
+      [
+        "fresh-tool-caller-field",
+        "0/1",
+        [
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+        ]
+      ],
+      [
+        "fresh-editor-view-limit",
+        "1/2",
+        [
+          "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool"
+        ]
+      ],
+      [
+        "fresh-batch-expiration",
+        "4/5",
+        [
+          "https://platform.claude.com/docs/en/api/messages/batches/create"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,667 @@
+{
+  "slice_chunks": 9654,
+  "results": {
+    "openai/text-embedding-3-small": {
+      "dimension": 1536,
+      "metrics": {
+        "eval19_hit_at_5": 0.7895,
+        "eval19_hit_at_10": 0.7895,
+        "eval19_hit_at_30": 0.8421,
+        "eval19_mrr": 0.6906,
+        "dataset_v3_raw_question_approved_chunk_recall_at_30": "70/91 (76.9%)",
+        "dataset_v3_raw_recall_float": 0.7692,
+        "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "71/91 (78.0%)",
+        "dataset_v3_scoped_recall_float": 0.7802
+      }
+    },
+    "Qwen/Qwen3-Embedding-0.6B": {
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "dimension": 1024,
+      "cpu_query_median_ms": 60.6,
+      "modes": {
+        "instruct_query": {
+          "eval19_hit_at_5": 0.8421,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8421,
+          "eval19_mrr": 0.7474,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "71/91 (78.0%)",
+          "dataset_v3_raw_recall_float": 0.7802,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "74/91 (81.3%)",
+          "dataset_v3_scoped_recall_float": 0.8132
+        }
+      }
+    },
+    "Octen/Octen-Embedding-0.6B": {
+      "revision": "b54faa2ba2ae9eb618f88526cec6dae3287eb5f8",
+      "dimension": 1024,
+      "mps_chunks_per_s": 12.5,
+      "cpu_query_median_ms": 73.4,
+      "modes": {
+        "instruct_query": {
+          "eval19_hit_at_5": 0.7895,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8421,
+          "eval19_mrr": 0.7982,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "69/91 (75.8%)",
+          "dataset_v3_raw_recall_float": 0.7582,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "68/91 (74.7%)",
+          "dataset_v3_scoped_recall_float": 0.7473,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "2/3"
+            ],
+            [
+              "474422162788",
+              "0/4"
+            ],
+            [
+              "32ac57750969",
+              "4/6"
+            ],
+            [
+              "91ea8c2e9b38",
+              "2/4"
+            ],
+            [
+              "753b2d406028",
+              "5/7"
+            ],
+            [
+              "79bd09a889ca",
+              "2/4"
+            ],
+            [
+              "token-count-contract",
+              "1/2"
+            ],
+            [
+              "fabrication-request",
+              "3/4"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "files-persistence",
+              "1/2"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "4/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "4/5"
+            ]
+          ]
+        },
+        "unprefixed": {
+          "eval19_hit_at_5": 0.8421,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8947,
+          "eval19_mrr": 0.7628,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "63/91 (69.2%)",
+          "dataset_v3_raw_recall_float": 0.6923,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "64/91 (70.3%)",
+          "dataset_v3_scoped_recall_float": 0.7033,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "474422162788",
+              "2/4"
+            ],
+            [
+              "32ac57750969",
+              "3/6"
+            ],
+            [
+              "3e8708fea647",
+              "5/6"
+            ],
+            [
+              "4bcd90e2a6cb",
+              "2/3"
+            ],
+            [
+              "91ea8c2e9b38",
+              "2/4"
+            ],
+            [
+              "5843ed110205",
+              "3/5"
+            ],
+            [
+              "753b2d406028",
+              "5/7"
+            ],
+            [
+              "79bd09a889ca",
+              "2/4"
+            ],
+            [
+              "fabrication-request",
+              "3/4"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "0/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "4/5"
+            ]
+          ]
+        }
+      }
+    },
+    "MongoDB/voyage-4-nano": {
+      "status": "completed",
+      "revision": "587d8d6dcaec029a9779c2098d6af020e4a07c01",
+      "native_dimension": 2048,
+      "load_s": 62.58,
+      "mps_chunks_per_s": 30.4,
+      "projected_76k_mps_min": 41.7,
+      "cpu_query_median_ms": 29.5,
+      "by_dimension": {
+        "2048d": {
+          "eval19_hit_at_5": 0.7895,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8947,
+          "eval19_mrr": 0.748,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "69/91 (75.8%)",
+          "dataset_v3_raw_recall_float": 0.7582,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "66/91 (72.5%)",
+          "dataset_v3_scoped_recall_float": 0.7253,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "1/3"
+            ],
+            [
+              "7efb202dfd1e",
+              "2/3"
+            ],
+            [
+              "32ac57750969",
+              "3/6"
+            ],
+            [
+              "3e8708fea647",
+              "2/6"
+            ],
+            [
+              "4bcd90e2a6cb",
+              "1/3"
+            ],
+            [
+              "753b2d406028",
+              "5/7"
+            ],
+            [
+              "79bd09a889ca",
+              "2/4"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-prewarm-budget",
+              "1/2"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "3/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "4/5"
+            ]
+          ]
+        },
+        "1024d": {
+          "eval19_hit_at_5": 0.8421,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8947,
+          "eval19_mrr": 0.7318,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "71/91 (78.0%)",
+          "dataset_v3_raw_recall_float": 0.7802,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "66/91 (72.5%)",
+          "dataset_v3_scoped_recall_float": 0.7253,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "1/3"
+            ],
+            [
+              "7efb202dfd1e",
+              "2/3"
+            ],
+            [
+              "32ac57750969",
+              "4/6"
+            ],
+            [
+              "3e8708fea647",
+              "2/6"
+            ],
+            [
+              "4bcd90e2a6cb",
+              "0/3"
+            ],
+            [
+              "753b2d406028",
+              "5/7"
+            ],
+            [
+              "79bd09a889ca",
+              "2/4"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-prewarm-budget",
+              "1/2"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "3/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "4/5"
+            ]
+          ]
+        }
+      }
+    },
+    "microsoft/harrier-oss-v1-0.6b": {
+      "status": "completed",
+      "revision": "f9b9dc8d367d443f2479d27aa5d8d2850c0774ee",
+      "native_dimension": 1024,
+      "load_s": 103.86,
+      "mps_chunks_per_s": 11.8,
+      "projected_76k_mps_min": 107.2,
+      "cpu_query_median_ms": 72.6,
+      "by_dimension": {
+        "1024d": {
+          "eval19_hit_at_5": 0.8421,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8421,
+          "eval19_mrr": 0.7649,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "74/91 (81.3%)",
+          "dataset_v3_raw_recall_float": 0.8132,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "78/91 (85.7%)",
+          "dataset_v3_scoped_recall_float": 0.8571,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "474422162788",
+              "2/4"
+            ],
+            [
+              "32ac57750969",
+              "4/6"
+            ],
+            [
+              "79bd09a889ca",
+              "2/4"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "4/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "4/5"
+            ]
+          ]
+        }
+      }
+    },
+    "nvidia/Nemotron-3-Embed-1B-BF16": {
+      "status": "completed",
+      "revision": "0cdc5d16d358570653f9cbc2cff1f15cdf47cbdb",
+      "native_dimension": 2048,
+      "load_s": 188.35,
+      "mps_chunks_per_s": 10.0,
+      "projected_76k_mps_min": 126.2,
+      "cpu_query_median_ms": 83.3,
+      "by_dimension": {
+        "2048d": {
+          "eval19_hit_at_5": 0.7895,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8421,
+          "eval19_mrr": 0.6952,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "75/91 (82.4%)",
+          "dataset_v3_raw_recall_float": 0.8242,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "78/91 (85.7%)",
+          "dataset_v3_scoped_recall_float": 0.8571,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "2/3"
+            ],
+            [
+              "32ac57750969",
+              "4/6"
+            ],
+            [
+              "753b2d406028",
+              "6/7"
+            ],
+            [
+              "79bd09a889ca",
+              "3/4"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "4/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "3/5"
+            ]
+          ]
+        },
+        "1024d": {
+          "eval19_hit_at_5": 0.7895,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8421,
+          "eval19_mrr": 0.7325,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "76/91 (83.5%)",
+          "dataset_v3_raw_recall_float": 0.8352,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "78/91 (85.7%)",
+          "dataset_v3_scoped_recall_float": 0.8571,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "2/3"
+            ],
+            [
+              "32ac57750969",
+              "4/6"
+            ],
+            [
+              "753b2d406028",
+              "6/7"
+            ],
+            [
+              "79bd09a889ca",
+              "3/4"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "4/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "3/5"
+            ]
+          ]
+        }
+      }
+    },
+    "Qwen/Qwen3-Embedding-4B": {
+      "status": "completed",
+      "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+      "native_dimension": 2560,
+      "load_s": 4.36,
+      "mps_chunks_per_s": 2.5,
+      "projected_76k_mps_min": 498.1,
+      "cpu_query_median_ms": 279.3,
+      "by_dimension": {
+        "2560d": {
+          "eval19_hit_at_5": 0.8421,
+          "eval19_hit_at_10": 0.8421,
+          "eval19_hit_at_30": 0.8947,
+          "eval19_mrr": 0.7434,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "72/91 (79.1%)",
+          "dataset_v3_raw_recall_float": 0.7912,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "74/91 (81.3%)",
+          "dataset_v3_scoped_recall_float": 0.8132,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "1/3"
+            ],
+            [
+              "474422162788",
+              "3/4"
+            ],
+            [
+              "32ac57750969",
+              "3/6"
+            ],
+            [
+              "5843ed110205",
+              "4/5"
+            ],
+            [
+              "753b2d406028",
+              "6/7"
+            ],
+            [
+              "token-count-contract",
+              "1/2"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "4/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "3/5"
+            ]
+          ]
+        },
+        "1536d": {
+          "eval19_hit_at_5": 0.8421,
+          "eval19_hit_at_10": 0.8947,
+          "eval19_hit_at_30": 0.8947,
+          "eval19_mrr": 0.7487,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "71/91 (78.0%)",
+          "dataset_v3_raw_recall_float": 0.7802,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "72/91 (79.1%)",
+          "dataset_v3_scoped_recall_float": 0.7912,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "1/3"
+            ],
+            [
+              "474422162788",
+              "3/4"
+            ],
+            [
+              "32ac57750969",
+              "3/6"
+            ],
+            [
+              "5843ed110205",
+              "4/5"
+            ],
+            [
+              "753b2d406028",
+              "6/7"
+            ],
+            [
+              "79bd09a889ca",
+              "2/4"
+            ],
+            [
+              "token-count-contract",
+              "1/2"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "4/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "3/5"
+            ]
+          ]
+        },
+        "1024d": {
+          "eval19_hit_at_5": 0.8421,
+          "eval19_hit_at_10": 0.8947,
+          "eval19_hit_at_30": 0.8947,
+          "eval19_mrr": 0.7575,
+          "dataset_v3_raw_question_approved_chunk_recall_at_30": "71/91 (78.0%)",
+          "dataset_v3_raw_recall_float": 0.7802,
+          "dataset_v3_scoped_plan_approved_chunk_recall_at_30": "73/91 (80.2%)",
+          "dataset_v3_scoped_recall_float": 0.8022,
+          "dataset_v3_cases_missing_chunk": [
+            [
+              "266827ec3eb6",
+              "1/3"
+            ],
+            [
+              "474422162788",
+              "3/4"
+            ],
+            [
+              "32ac57750969",
+              "3/6"
+            ],
+            [
+              "5843ed110205",
+              "4/5"
+            ],
+            [
+              "753b2d406028",
+              "6/7"
+            ],
+            [
+              "79bd09a889ca",
+              "2/4"
+            ],
+            [
+              "token-count-contract",
+              "1/2"
+            ],
+            [
+              "client-tool-error-order",
+              "0/3"
+            ],
+            [
+              "fresh-tool-caller-field",
+              "0/1"
+            ],
+            [
+              "fresh-editor-view-limit",
+              "1/2"
+            ],
+            [
+              "fresh-batch-expiration",
+              "4/5"
+            ],
+            [
+              "mixed-model-tool-definition",
+              "4/5"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

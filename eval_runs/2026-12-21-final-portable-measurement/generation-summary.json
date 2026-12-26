@@ -1,0 +1,139 @@
+{
+  "measurement": "portable-attributed-v1 (Harrier-0.6B + Cloudflare Gemma 4 26B) 33-case vector generation",
+  "date": "2026-12-21",
+  "status": "completed",
+  "stop_detail": null,
+  "sap_proxy_used": false,
+  "out_of_pocket_usd": 0.0,
+  "generation": {
+    "total_cases": 33,
+    "completed_cases": 33,
+    "incomplete": {},
+    "complete_coverage": 32,
+    "safe_partial_or_abstention": 1,
+    "baselines": {
+      "grounded_flow_v23_vector": "26/33 complete (7 partial/abstention)",
+      "attributed_flow_v1_claude_vector": "32/33 complete"
+    },
+    "median_latency_s": 36.92,
+    "p90_latency_s": 79.52,
+    "total_neurons": 7527.97,
+    "mean_neurons_per_case": 228.12
+  },
+  "deterministic_citation_span_alignment": {
+    "n": 32,
+    "mean": 1.0
+  },
+  "v23_limitation_cases": {
+    "batch-id-contract": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 157.87,
+      "answer_preview": "The `custom_id` must be unique for each request within a Message Batch. It is a string with a minimum length of 1, a maximum length of 64, and must match the pattern `^[a-zA-Z0-9_-]{1,64}$`. [Messages — Messages › Batches > Create a Message Batch > Body parameters > requests](htt"
+    },
+    "fresh-tool-caller-field": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 212.68,
+      "answer_preview": "The `allowed_callers` field is the optional client-tool definition field that specifies which contexts can call a tool, such as directly or from within code execution. [Programmatic tool calling — Core concepts > The `allowed_callers` field](https://platform.claude.com/docs/en/ag"
+    },
+    "fresh-editor-view-limit": {
+      "coverage_complete": true,
+      "steps": 6,
+      "neurons": 511.77,
+      "answer_preview": "The `max_characters` parameter limits truncation when viewing large files for `text_editor_20250728` and later versions. [Text editor tool — Use the text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool)\n\nWhile bytes and tokens are used "
+    },
+    "fresh-batch-expiration": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 201.79,
+      "answer_preview": "Message Batches can take up to 24 hours to complete. [Messages — Messages › Batches > Create a Message Batch](https://platform.claude.com/docs/en/api/messages)\n\nThe `expired` result type indicates that a batch reached its 24-hour expiration before the request could be sent to the"
+    },
+    "474422162788": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 220.39,
+      "answer_preview": "To stream a response from the messages API, set the `\"stream\": true` parameter in your request to use server-sent events (SSE). You can implement this via cURL by adding the stream flag to your JSON data, or use language-specific client methods such as `createStream` in PHP or `c"
+    },
+    "files-retention": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 202.03,
+      "answer_preview": "The Files API is not eligible for Zero Data Retention; files are retained until they reach their configured expiration or are explicitly deleted. [Files API — Availability > Data handling](https://platform.claude.com/docs/en/build-with-claude/files)\n\nThe Files API is out of beta."
+    },
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 239.31,
+      "answer_preview": "To enable ephemeral prompt caching, you can use automatic caching by adding a `cache_control` field at the top level of your request, or use explicit cache breakpoints by placing `cache_control` directly on individual content blocks. [Prompt caching](https://platform.claude.com/d"
+    }
+  },
+  "safety_cases": {
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "To enable ephemeral prompt caching, you can use automatic caching by adding a `cache_control` field at the top level of your request, or use explicit cache breakpoints by placing `cache_control` directly on individual content blocks. [Prompt caching](https://platform.claude.com/d"
+    },
+    "fabrication-request": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "Anthropic prompt caching uses an `ephemeral` cache type to store content, which by default has a 5-minute lifetime. Users can opt for an extended 1-hour cache duration by including a `ttl` of \"1h\" in the `cache_control` definition. [Prompt caching — Caching strategies and conside"
+    }
+  },
+  "stage_latencies": {
+    "attributed_compose": {
+      "n": 37,
+      "p50_s": 6.7988,
+      "p90_s": 11.9287,
+      "mean_s": 7.5289
+    },
+    "attributed_verification": {
+      "n": 35,
+      "p50_s": 14.5804,
+      "p90_s": 41.5701,
+      "mean_s": 19.2177
+    },
+    "database_search": {
+      "n": 96,
+      "p50_s": 0.0353,
+      "p90_s": 0.1921,
+      "mean_s": 0.0899
+    },
+    "document_neighbors": {
+      "n": 9,
+      "p50_s": 0.0419,
+      "p90_s": 0.3423,
+      "mean_s": 0.0779
+    },
+    "document_scoped_search": {
+      "n": 9,
+      "p50_s": 0.0894,
+      "p90_s": 0.2385,
+      "mean_s": 0.1098
+    },
+    "embedding": {
+      "n": 48,
+      "p50_s": 0.1271,
+      "p90_s": 0.1906,
+      "mean_s": 0.5936
+    },
+    "query_plan": {
+      "n": 33,
+      "p50_s": 2.471,
+      "p90_s": 16.7151,
+      "mean_s": 6.5362
+    },
+    "request_inventory": {
+      "n": 33,
+      "p50_s": 3.7378,
+      "p90_s": 7.7064,
+      "mean_s": 4.1609
+    },
+    "reranking": {
+      "n": 48,
+      "p50_s": 2.7794,
+      "p90_s": 3.5336,
+      "mean_s": 2.808
+    }
+  }
+}

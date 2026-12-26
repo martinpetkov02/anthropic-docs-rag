@@ -1,0 +1,147 @@
+{
+ "benchmark": "final, 2026-12-08",
+ "status": "COMPLETED",
+ "scope": {
+  "modes": [
+   "vector",
+   "hybrid"
+  ],
+  "excluded": "graph-only (experimental; 42-entity sealed graph; historical results only)",
+  "dataset": "dataset-v3 (33 questions: 15 primary, 12 regression, 4 fresh, 2 safety)",
+  "runtime": "grounded-flow-v23 / inventory10 / verifier17 / candidate9 / renderer4 / scorer4",
+  "corpus": "0e3d8e0f\u2026 sealed",
+  "bundle": "54643d43\u2026"
+ },
+ "generation": {
+  "rows": 66,
+  "valid": 65,
+  "incomplete": {
+   "source-cell-model-pricing-hybrid": "context_budget safe stop"
+  },
+  "complete_coverage": 51,
+  "safe_partial_or_abstention": 14,
+  "critical_defects": 0
+ },
+ "scoring": {
+  "cells": 244,
+  "status": {
+   "scored": 224,
+   "not_applicable": 20
+  },
+  "all_scored_finite": true,
+  "identical_to_vector": 0,
+  "means": {
+   "vector/faithfulness": {
+    "n": 26,
+    "mean": 0.9799
+   },
+   "vector/answer_relevancy": {
+    "n": 26,
+    "mean": 0.6675
+   },
+   "vector/context_precision": {
+    "n": 31,
+    "mean": 0.6922
+   },
+   "vector/context_recall": {
+    "n": 31,
+    "mean": 0.9462
+   },
+   "hybrid/faithfulness": {
+    "n": 25,
+    "mean": 0.9646
+   },
+   "hybrid/answer_relevancy": {
+    "n": 25,
+    "mean": 0.6572
+   },
+   "hybrid/context_precision": {
+    "n": 30,
+    "mean": 0.6913
+   },
+   "hybrid/context_recall": {
+    "n": 30,
+    "mean": 0.9444
+   }
+  }
+ },
+ "functional_findings": [
+  {
+   "id": "identifier-empty-pool",
+   "rows": [
+    "batch-id-contract",
+    "fresh-tool-caller-field",
+    "fresh-editor-view-limit",
+    "fresh-batch-expiration"
+   ],
+   "modes": "both",
+   "severity": "limitation (safe abstention)",
+   "root_cause": "identifier unit of type field/parameter offers only parser-tagged identifier candidates; when the names appear only in prose/code the enum is empty, schema forces null, valid selections are rejected twice -> abstention despite evidence in pool",
+   "post_benchmark_fix": "fallback to scoped lookup pool when the typed pool is empty; targeted re-check of these 8 rows only"
+  },
+  {
+   "id": "streaming-procedure-abstention",
+   "rows": [
+    "474422162788"
+   ],
+   "modes": "both",
+   "severity": "limitation",
+   "note": "no streaming operation bundle accepted"
+  },
+  {
+   "id": "files-ga-beta-half",
+   "rows": [
+    "files-retention"
+   ],
+   "modes": "both",
+   "severity": "limitation",
+   "note": "ZDR answered; GA/beta unresolved"
+  },
+  {
+   "id": "thinking-how-to-use-hybrid",
+   "rows": [
+    "4bcd90e2a6cb-hybrid"
+   ],
+   "severity": "limitation",
+   "note": "vector complete with runnable example"
+  },
+  {
+   "id": "ttl-premise",
+   "rows": [
+    "unsupported-cache-ttl"
+   ],
+   "severity": "accepted limitation (slice C)"
+  },
+  {
+   "id": "context-budget-stop",
+   "rows": [
+    "source-cell-model-pricing-hybrid"
+   ],
+   "severity": "limitation (safe stop); vector row correct"
+  }
+ ],
+ "metric_interpretation": [
+  "answer_relevancy zeroes answers containing explicit \"Not verified\" lines (noncommittal flag)",
+  "answer_relevancy low for pure JSON configuration answers",
+  "faithfulness decomposition quirk on recommend-vs-own wording",
+  "context_recall below 1 where v3 references are broader than the retrieved pool (Bedrock auth paths, MCP)"
+ ],
+ "stopping_rules_applied": "no critical defect -> no fix, no rerun; findings published as limitations",
+ "harness_disclosures": [
+  "logging-only patch after first pause",
+  "unsupported-cache-ttl-hybrid first attempt paused before reason logging (likely context_budget) and was regenerated once on resume",
+  "per-question context/step stops recorded as incomplete (pricing-hybrid recorded from failure-1, not retried)",
+  "scoring order vector-first (ordering only)",
+  "frozen smart rule saved no cells: hybrid fusion changed retrieved contexts on all 32 pairs"
+ ],
+ "spend_usd": {
+  "generation": 10.14431808,
+  "scoring": 14.98934996,
+  "total": 25.13366804,
+  "cap": 35
+ },
+ "elapsed_s": 6163.99,
+ "database_writes": 0,
+ "commit_push": false,
+ "graph_only_run": false
+}

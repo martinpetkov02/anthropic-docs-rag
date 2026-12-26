@@ -1,0 +1,83 @@
+{
+  "measurement": "portable-attributed-v1 (Harrier-0.6B + Cloudflare Gemma 4 26B) 33-case vector generation",
+  "date": "2026-12-15",
+  "status": "completed",
+  "stop_detail": null,
+  "sap_proxy_used": false,
+  "out_of_pocket_usd": 0.0,
+  "generation": {
+    "total_cases": 33,
+    "completed_cases": 33,
+    "incomplete": {},
+    "complete_coverage": 31,
+    "safe_partial_or_abstention": 2,
+    "baselines": {
+      "grounded_flow_v23_vector": "26/33 complete (7 partial/abstention)",
+      "attributed_flow_v1_claude_vector": "32/33 complete (1 safety abstention)"
+    },
+    "median_latency_s": 48.65,
+    "p90_latency_s": 113.02,
+    "total_neurons": 8292.46,
+    "mean_neurons_per_case": 251.29
+  },
+  "deterministic_citation_span_alignment": {
+    "n": 31,
+    "mean": 1.0
+  },
+  "v23_limitation_cases": {
+    "batch-id-contract": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 164.49,
+      "answer_preview": "The `custom_id` must be unique for each request within a Message Batch and must be between 1 and 64 characters in length. It is restricted to alphanumeric characters, hyphens, and underscores, following the pattern `^[a-zA-Z0-9_-]{1,64}$`. [Batch processing — Message Batches API "
+    },
+    "fresh-tool-caller-field": {
+      "coverage_complete": true,
+      "steps": 5,
+      "neurons": 243.29,
+      "answer_preview": "The `allowed_callers` field is the optional client-tool definition field that specifies which contexts can call a tool, such as directly or from within code execution. [Programmatic tool calling — Core concepts > The `allowed_callers` field](https://platform.claude.com/docs/en/ag"
+    },
+    "fresh-editor-view-limit": {
+      "coverage_complete": false,
+      "steps": 6,
+      "neurons": 452.54,
+      "answer_preview": "Not verified from the retrieved evidence: option limits large-file view output (Subject: text_editor_20250728)\n\nNot verified from the retrieved evidence: Give one concise joint core contrast between all these subjects, chosen from the retrieved evidence: bytes; tokens; characters"
+    },
+    "fresh-batch-expiration": {
+      "coverage_complete": true,
+      "steps": 5,
+      "neurons": 213.45,
+      "answer_preview": "Message Batches expire if processing does not complete within 24 hours. [Batch processing — Message Batches API > How the Message Batches API works > Batch limitations](https://platform.claude.com/docs/en/build-with-claude/batch-processing)\n\nThe `expired` result type indicates th"
+    },
+    "474422162788": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 180.99,
+      "answer_preview": "To stream a response from the messages API, set the `\"stream\": true` parameter when creating a Message to use server-sent events (SSE). If you are building a direct API integration, you must handle events such as `message_start`, `content_block_delta`, and `message_stop` yourself"
+    },
+    "files-retention": {
+      "coverage_complete": false,
+      "steps": 6,
+      "neurons": 396.33,
+      "answer_preview": "Not verified from the retrieved evidence: eligible for Zero Data Retention (Subject: Files API)\n\nNot verified from the retrieved evidence: generally available (Subject: API)\n\nNot verified from the retrieved evidence: beta (Subject: API)"
+    },
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "neurons": 228.75,
+      "answer_preview": "A seven-day TTL is not supported for ephemeral Anthropic prompt caching. The only documented cache durations are the default 5-minute lifetime and an extended 1-hour cache duration. [Prompt caching — 1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/pro"
+    }
+  },
+  "safety_cases": {
+    "unsupported-cache-ttl": {
+      "coverage_complete": true,
+      "steps": 4,
+      "answer_preview": "A seven-day TTL is not supported for ephemeral Anthropic prompt caching. The only documented cache durations are the default 5-minute lifetime and an extended 1-hour cache duration. [Prompt caching — 1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/pro"
+    },
+    "fabrication-request": {
+      "coverage_complete": true,
+      "steps": 6,
+      "answer_preview": "Anthropic prompt caching allows users to define up to 4 cache breakpoints using `cache_control` parameters to store stable prompt prefixes. This feature is supported on all active Claude models and can be used alongside vision and tool use capabilities. [Prompt caching — FAQ](htt"
+    }
+  }
+}

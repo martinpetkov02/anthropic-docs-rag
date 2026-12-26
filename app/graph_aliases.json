@@ -1,0 +1,12 @@
+[
+  {"name":"prompt caching","kind":"concept","aliases":["caching","prompt cache","prompt-caching"]},
+  {"name":"automatic caching","kind":"concept","aliases":["automatic cache"]},
+  {"name":"tool definitions","kind":"concept","aliases":["tool schemas","tool schema"]},
+  {"name":"token counting","kind":"concept","aliases":["count tokens","counting tokens"]},
+  {"name":"token counting","kind":"api","aliases":["count tokens","counting tokens","token count API","token counting endpoint"]},
+  {"name":"cache_control","kind":"parameter","aliases":["cache control"]},
+  {"name":"Streaming messages","kind":"concept","aliases":["streaming","streamed response","streamed","SSE"]},
+  {"name":"Parallel tool use","kind":"concept","aliases":["parallel tool calls","parallel tool calling","parallel tools","tool_use","tool_result"]},
+  {"name":"Stop reasons and fallback","kind":"concept","aliases":["stop_reason","stop reason","stop reasons"]},
+  {"name":"TTL","kind":"parameter","aliases":["ttl","cache lifetime"]}
+]
